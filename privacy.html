@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — StichCam</title>
+  <meta name="description" content="StichCam Privacy Policy — Learn how StichCam handles camera, microphone, optional location, local files, and Google Play Billing." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M10 12h4"/></svg>
+        </span>
+        <span>StichCam</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html#features"><span data-i18n="en">Features</span><span data-i18n="zh">功能</span></a>
+        <a href="index.html#pricing"><span data-i18n="en">Pricing</span><span data-i18n="zh">定价</span></a>
+        <a class="active" href="privacy.html"><span data-i18n="en">Privacy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">Terms</span><span data-i18n="zh">用户协议</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="active">EN</button>
+        <button type="button" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">Google Play Data Transparency</span><span data-i18n="zh">隐私与数据透明声明</span></span>
+    <h1><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></h1>
+    <p class="legal-meta">
+      <span data-i18n="en">Effective Date: December 23, 2026 · Developer: Wan Yu · Contact: <a href="mailto:likethe265@126.com" style="color: var(--accent-bright);">likethe265@126.com</a></span>
+      <span data-i18n="zh">生效日期：2026 年 12 月 23 日 · 开发者：Wan Yu · 联系邮箱：<a href="mailto:likethe265@126.com" style="color: var(--accent-bright);">likethe265@126.com</a></span>
+    </p>
+
+    <div class="legal-card">
+      <div data-i18n="en">
+        <h2>1. Summary</h2>
+        <p>StichCam is designed as an offline-first, local video recording and stitching app. We do not require an account, do not operate user-content servers, do not include advertising SDKs, and never upload your videos, photos, audio, or location data to StichCam servers.</p>
+
+        <h2>2. Information &amp; Permissions We Process</h2>
+        <table class="legal-table">
+          <thead>
+            <tr><th>Permission</th><th>Purpose</th><th>Required?</th><th>Leaves Device?</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CAMERA</code></td>
+              <td>Live camera preview, video recording, and photo capture.</td>
+              <td>Yes (for camera features)</td>
+              <td>No — processed locally</td>
+            </tr>
+            <tr>
+              <td><code>RECORD_AUDIO</code></td>
+              <td>Capturing audio tracks when recording video clips.</td>
+              <td>Yes (for audio recording)</td>
+              <td>No — stored locally in MP4 files</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code></td>
+              <td>Used locally only to embed EXIF GPS coordinates into captured photos and suggest default project names.</td>
+              <td>Optional</td>
+              <td>No — never uploaded to StichCam servers</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>Haptic feedback for recording start/stop and hold-to-confirm controls.</td>
+              <td>Automatic</td>
+              <td>No</td>
+            </tr>
+            <tr>
+              <td><code>WRITE_EXTERNAL_STORAGE</code> (Android 9 and below)</td>
+              <td>Saving exported videos and photos to the system gallery on legacy Android versions.</td>
+              <td>Only on API ≤ 28</td>
+              <td>No</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>StichCam also reads local device metadata (such as device orientation, sensor orientation, camera capabilities, supported codecs, frame rates, and resolutions) solely to negotiate a compatible recording profile for your phone.</p>
+
+        <h2>3. Local Processing &amp; Storage</h2>
+        <p>Recording, preview, clip organization, quick editing (trim, split, reorder, soft delete), EXIF location tagging, and video stitching/export run entirely on your device. Temporary files created during export are managed and cleaned up automatically by the app and operating system. Project settings, recording preferences, location data, and media files are never uploaded to StichCam servers.</p>
+
+        <h2>4. In-App Purchases, Sharing &amp; Third Parties</h2>
+        <p>The optional one-time <strong>StichCam Pro</strong> unlock is processed exclusively by <strong>Google Play Billing</strong>. StichCam does not collect, process, or store your payment card details or billing credentials. Google's handling of payment data is governed by Google's own privacy policy.</p>
+        <p>Only when you explicitly choose to export, share a file, open a file in another app, or send a feedback email are the selected files or text handed off to the system app, recipient, or email provider you select. Their handling is governed by their respective privacy policies. Please avoid sending passwords, ID numbers, or unnecessary sensitive personal information in feedback emails.</p>
+
+        <h2>5. Permissions &amp; Data Deletion</h2>
+        <ul>
+          <li>You can revoke camera, microphone, location, or storage permissions at any time in Android system settings. Revoking location only disables GPS tagging and location-based project naming; revoking camera, microphone, or storage may disable recording or export.</li>
+          <li>Because StichCam stores everything locally with no cloud account, you can delete projects and clips directly inside the app, delete exported files through your device's gallery or file manager, or uninstall the app to remove all local app data.</li>
+        </ul>
+
+        <h2>6. Children's Privacy</h2>
+        <p>StichCam is not specifically directed at children under 13 (or the equivalent minimum age in your jurisdiction), and we do not knowingly collect personal information from children.</p>
+
+        <h2>7. Changes to This Policy</h2>
+        <p>If future versions of StichCam introduce new data practices or features, we will update this Privacy Policy and revise the effective date above before or when the change takes effect.</p>
+
+        <h2>8. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, data practices, or deletion requests, please email us at <a href="mailto:likethe265@126.com" style="color: var(--accent-bright);">likethe265@126.com</a>.</p>
+      </div>
+
+      <div data-i18n="zh">
+        <h2>1. 概述</h2>
+        <p>StichCam 是一款主打离线、本地处理的视频分段拍摄与拼接应用。我们不要求注册账号，不运营用于存储用户内容的服务端，不集成广告 SDK，也绝不会将你的视频、照片、音频或位置信息上传到 StichCam 服务器。</p>
+
+        <h2>2. 我们处理的权限与信息</h2>
+        <table class="legal-table">
+          <thead>
+            <tr><th>权限</th><th>用途</th><th>是否必需</th><th>是否离开设备</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CAMERA</code></td>
+              <td>用于相机实时预览、视频录制和拍照。</td>
+              <td>是（使用拍摄功能）</td>
+              <td>否 — 纯本地处理</td>
+            </tr>
+            <tr>
+              <td><code>RECORD_AUDIO</code></td>
+              <td>用于在录像时采集音频轨道。</td>
+              <td>是（录制有声视频）</td>
+              <td>否 — 仅保存在本地 MP4 中</td>
+            </tr>
+            <tr>
+              <td><code>ACCESS_COARSE_LOCATION</code> / <code>ACCESS_FINE_LOCATION</code></td>
+              <td>仅在本地用于将 EXIF GPS 坐标写入照片以及建议默认项目名称。</td>
+              <td>可选</td>
+              <td>否 — 不上传至 StichCam 服务器</td>
+            </tr>
+            <tr>
+              <td><code>VIBRATE</code></td>
+              <td>用于起停录制与长按确认按钮的震动反馈。</td>
+              <td>系统自动授予</td>
+              <td>否</td>
+            </tr>
+            <tr>
+              <td><code>WRITE_EXTERNAL_STORAGE</code>（仅 Android 9 及以下）</td>
+              <td>在旧版本 Android 上将导出的视频和照片保存到系统相册。</td>
+              <td>仅 API ≤ 28</td>
+              <td>否</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>此外，StichCam 仅在本地读取设备方向、传感器方向、相机能力、可用编码器、帧率与分辨率，用于为当前手机协商兼容的拍摄配置。</p>
+
+        <h2>3. 本地处理与存储</h2>
+        <p>录制、预览、片段管理、快速剪辑（裁剪、分割、排序、软删除）、位置标记及视频拼接导出均在你的设备上本地完成。导出过程中产生的临时文件由应用和操作系统按流程清理。项目设置、录制偏好、位置数据和视频文件不会被上传到 StichCam 服务器。</p>
+
+        <h2>4. 内购、分享与第三方服务</h2>
+        <p>可选的 <strong>StichCam Pro</strong> 一次性买断功能通过 <strong>Google Play Billing</strong> 完成交易，StichCam 不会收集、处理或保存你的银行卡或完整支付凭据，相关支付数据受 Google 自身隐私政策约束。</p>
+        <p>仅当你主动选择导出、分享、用其他应用打开文件或发送反馈邮件时，所选文件或文本才会交给你选择的系统应用、接收方或邮件服务商处理，其行为受对方隐私政策约束。请勿在反馈邮件中包含密码、身份证号或其他不必要的敏感个人信息。</p>
+
+        <h2>5. 权限管理与数据删除</h2>
+        <ul>
+          <li>你可以随时在 Android 系统设置中撤销相机、麦克风、位置或存储权限；撤销位置权限只会关闭照片定位标记和基于位置的项目命名，撤销相机/麦克风/存储权限可能影响录制或导出。</li>
+          <li>由于所有数据均保存在本地且无云端账号，你可以直接在应用内删除项目和片段、在系统相册或文件管理器中删除导出文件，或直接卸载应用以清除全部本地数据。</li>
+        </ul>
+
+        <h2>6. 儿童隐私</h2>
+        <p>StichCam 并非专门面向儿童设计，我们不会有意收集儿童的个人信息。</p>
+
+        <h2>7. 政策更新</h2>
+        <p>如果未来版本引入新的数据处理方式或功能，我们将及时更新本隐私政策并同步修改顶部的生效日期。</p>
+
+        <h2>8. 联系我们</h2>
+        <p>如对本隐私政策、数据处理或删除请求有任何疑问，请发送邮件至 <a href="mailto:likethe265@126.com" style="color: var(--accent-bright);">likethe265@126.com</a>。</p>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 StichCam · Wan Yu</span>
+      <div class="footer-links">
+        <a href="index.html"><span data-i18n="en">Home</span><span data-i18n="zh">首页</span></a>
+        <a href="privacy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">User Agreement</span><span data-i18n="zh">用户协议</span></a>
+        <a href="licenses.html"><span data-i18n="en">Open-Source Licenses</span><span data-i18n="zh">开源许可</span></a>
+      </div>
+    </div>
+  </footer>
+  <script src="lang.js"></script>
+</body>
+</html>

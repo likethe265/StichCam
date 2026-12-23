@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StichCam — Segmented Video Recording &amp; Lossless Stitching for Android</title>
+  <meta name="description" content="StichCam is an offline-first Android camera app for segmented walking videos, quick timeline editing, and instant lossless stitching without re-encoding." />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Crisp CSS/SVG mockups for hero and stitching visual */
+    .hero-mockup {
+      padding: 40px 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 28px;
+      align-items: center;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.14), transparent 50%),
+        radial-gradient(circle at 85% 80%, rgba(52, 211, 153, 0.08), transparent 45%),
+        #0c1014;
+      text-align: left;
+    }
+    .phone-frame {
+      background: #050708;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 28px;
+      padding: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    .viewfinder {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0a0d11;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .viewfinder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.92;
+    }
+    .vf-hud-top {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+    .vf-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(5, 7, 8, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      color: #f4f6f8;
+    }
+    .rec-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+    .vf-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.12) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+      pointer-events: none;
+    }
+    .vf-bottom {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 6px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+    .shutter-ring {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2.5px solid #fff;
+      display: grid;
+      place-items: center;
+    }
+    .shutter-core {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+    .spec-panel {
+      display: grid;
+      gap: 12px;
+    }
+    .spec-card {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .spec-card strong {
+      display: block;
+      font-size: 0.94rem;
+      margin-bottom: 3px;
+      color: var(--text);
+    }
+    .spec-card span {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+    .stitch-visual {
+      padding: 36px 28px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(16, 185, 129, 0.14), transparent 58%),
+        #0c1014;
+    }
+    .timeline-row {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.1fr 0.9fr;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .clip-tile {
+      height: 76px;
+      border-radius: 12px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(52, 211, 153, 0.32);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(15, 23, 28, 0.9));
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+    .clip-tile span {
+      color: var(--accent-bright);
+    }
+    .clip-tile small {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .stitch-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin: 14px 0;
+      color: var(--accent-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .output-bar {
+      height: 56px;
+      border-radius: 14px;
+      border: 1px solid rgba(52, 211, 153, 0.55);
+      background: linear-gradient(90deg, #065f46, #10b981, #047857);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      color: #03150e;
+      font-weight: 700;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 30px rgba(16, 185, 129, 0.22);
+    }
+    @media (max-width: 820px) {
+      .hero-mockup {
+        grid-template-columns: 1fr;
+        padding: 24px 18px;
+      }
+      .timeline-row {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M10 12h4"/></svg>
+        </span>
+        <span>StichCam</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features"><span data-i18n="en">Features</span><span data-i18n="zh">核心功能</span></a>
+        <a href="#pricing"><span data-i18n="en">Pricing</span><span data-i18n="zh">定价方案</span></a>
+        <a href="privacy.html"><span data-i18n="en">Privacy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">Terms</span><span data-i18n="zh">用户协议</span></a>
+        <a href="#support"><span data-i18n="en">Support</span><span data-i18n="zh">支持与联系</span></a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" data-set-lang="en" class="active">EN</button>
+        <button type="button" data-set-lang="zh">中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero container">
+      <span class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        <span data-i18n="en">Android Camera &amp; Segmented Filmmaking</span>
+        <span data-i18n="zh">Android 专业分段拍摄与拼接相机</span>
+      </span>
+      <h1>
+        <span data-i18n="en">Walk. Record clips.<br /><span class="accent">Stitch into one film.</span></span>
+        <span data-i18n="zh">边走边拍，<br /><span class="accent">无缝拼接成片。</span></span>
+      </h1>
+      <p class="hero-sub">
+        <span data-i18n="en">StichCam is a focused, offline-first camera workspace for Android. Capture multiple clips with consistent specs, trim or reorder on a responsive timeline, and export one clean video directly on your phone.</span>
+        <span data-i18n="zh">StichCam 是一款专注、离线优先的 Android 分段拍摄相机。用统一规格记录多个片段，在流畅的时间轴上快速裁剪与排序，直接在本地导出成片。</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#features">
+          <span data-i18n="en">Explore Features</span>
+          <span data-i18n="zh">了解功能</span>
+        </a>
+        <a class="btn btn-secondary" href="privacy.html">
+          <span data-i18n="en">Privacy Policy</span>
+          <span data-i18n="zh">隐私政策</span>
+        </a>
+      </div>
+      <div class="trust-row">
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span data-i18n="en">100% Local &amp; Offline</span>
+          <span data-i18n="zh">100% 本地离线处理</span>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6L9 17l-5-5"/></svg>
+          <span data-i18n="en">Zero Watermark</span>
+          <span data-i18n="zh">无水印输出</span>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M9 12l2 2 4-4"/></svg>
+          <span data-i18n="en">No Account Required</span>
+          <span data-i18n="zh">无需注册登录</span>
+        </span>
+        <span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span data-i18n="en">No Ads · No Tracking</span>
+          <span data-i18n="zh">无广告 · 无追踪</span>
+        </span>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-mockup">
+          <div class="phone-frame">
+            <div class="viewfinder">
+              <img src="assets/feature-camera.jpg" alt="StichCam stabilized twilight street camera preview" />
+              <div class="vf-grid" aria-hidden="true"></div>
+              <div class="vf-hud-top">
+                <span class="vf-pill"><span class="rec-dot"></span><span>1080p · 60 FPS</span></span>
+                <span class="vf-pill"><span>HEVC · EIS ON</span></span>
+              </div>
+            </div>
+            <div class="vf-bottom">
+              <span>0.6× &nbsp; <strong style="color: var(--accent-bright);">1×</strong> &nbsp; 3×</span>
+              <span class="shutter-ring" aria-hidden="true"><span class="shutter-core"></span></span>
+              <span>04 clips</span>
+            </div>
+          </div>
+          <div class="spec-panel">
+            <div class="spec-card">
+              <strong data-i18n="en">Spec-Locked Projects</strong>
+              <strong data-i18n="zh">项目规格自动锁定</strong>
+              <span data-i18n="en">Resolution, FPS, codec, and bitrate stay consistent after the first clip for reliable concatenation.</span>
+              <span data-i18n="zh">拍下第一段后自动锁定分辨率、帧率、编码与码率，保证多段素材稳定拼接。</span>
+            </div>
+            <div class="spec-card">
+              <strong data-i18n="en">Fast Lossless Stitching</strong>
+              <strong data-i18n="zh">无损快速拼接导出</strong>
+              <span data-i18n="en">Unedited clips concatenate without re-encoding; trimmed segments normalize only when needed.</span>
+              <span data-i18n="zh">未裁剪片段直接无损拼接，无需重编码；仅对裁剪或规格不同的片段按需处理。</span>
+            </div>
+            <div class="spec-card">
+              <strong data-i18n="en">Built for One-Handed Shooting</strong>
+              <strong data-i18n="zh">专为单手拍摄设计</strong>
+              <span data-i18n="en">Volume key triggers, haptic feedback, and hold-to-confirm rings prevent accidental clears.</span>
+              <span data-i18n="zh">支持音量键自定义触发、震动反馈和长按转圈确认，防止误触清空。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3-Step Workflow -->
+    <section class="section container">
+      <div class="section-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">How It Works</span><span data-i18n="zh">使用流程</span></span>
+        <h2>
+          <span data-i18n="en">Three steps from moment to finished video</span>
+          <span data-i18n="zh">三步完成分段成片</span>
+        </h2>
+        <p>
+          <span data-i18n="en">Designed for travelers, vloggers, and everyday storytellers who want clean multi-clip videos without bloated desktop editors.</span>
+          <span data-i18n="zh">为旅行、Vlog 与日常记录者打造，无需导入复杂的桌面剪辑软件即可快速出片。</span>
+        </p>
+      </div>
+      <div class="steps-grid">
+        <article class="step-card">
+          <div class="step-num">01</div>
+          <h3 data-i18n="en">Capture Segments</h3>
+          <h3 data-i18n="zh">分段拍摄</h3>
+          <p data-i18n="en">Record short clips as you walk. StichCam locks your project specs after the first take so every segment matches cleanly.</p>
+          <p data-i18n="zh">随走随拍短片段。首段录制完成后自动锁定规格，确保每一段画质与编码完全一致。</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">02</div>
+          <h3 data-i18n="en">Quick Timeline Edit</h3>
+          <h3 data-i18n="zh">时间轴快剪</h3>
+          <p data-i18n="en">Preview clips instantly, trim start/end points, split unwanted parts, drag to reorder, and undo or redo anytime.</p>
+          <p data-i18n="zh">即拍即看，支持起止裁剪、分割、拖拽排序、标记导出以及随时撤销/重做。</p>
+        </article>
+        <article class="step-card">
+          <div class="step-num">03</div>
+          <h3 data-i18n="en">Export to Gallery</h3>
+          <h3 data-i18n="zh">一键导出至相册</h3>
+          <p data-i18n="en">Combine your project into one MP4 saved straight to your device gallery — or long-press Export to save and clear in one step.</p>
+          <p data-i18n="zh">将多段素材合并为单个 MP4 直接保存至系统相册；长按导出按钮还可导出后一键清空快速项目。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Feature Showcases -->
+    <section id="features" class="section container">
+      <div class="section-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">Core Features</span><span data-i18n="zh">核心功能</span></span>
+        <h2>
+          <span data-i18n="en">Engineered for stability, speed, and control</span>
+          <span data-i18n="zh">为稳定性、速度与操控感而生</span>
+        </h2>
+      </div>
+
+      <div class="showcase">
+        <div class="showcase-media">
+          <img src="assets/feature-camera.jpg" alt="StichCam stabilized twilight camera preview with framing guides" />
+        </div>
+        <div class="showcase-copy">
+          <span class="eyebrow"><span data-i18n="en">Camera2 Engine</span><span data-i18n="zh">Camera2 引擎</span></span>
+          <h3 data-i18n="en">Pro handheld controls with responsive stabilization</h3>
+          <h3 data-i18n="zh">专业手动控制与流畅防抖体验</h3>
+          <p data-i18n="en">Built directly on Android Camera2 for predictable multi-lens zooming, hardware stabilization, and instant recording readiness without sacrificing battery life during idle preview.</p>
+          <p data-i18n="zh">基于 Android Camera2 深度优化，提供可靠的多摄变焦、硬件防抖与毫秒级起录响应，同时在空闲预览期间保持低功耗待机。</p>
+          <ul class="check-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>1080p up to 60 FPS</strong> with automatic fallback to your device's best compatible profile.</span>
+              <span data-i18n="zh"><strong>1080p 最高 60 FPS</strong>，自动适配当前机型最稳定的硬件规格。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>Exposure &amp; white balance lock</strong>, tap-to-focus, flash torch sync, and anti-banding (50/60 Hz).</span>
+              <span data-i18n="zh"><strong>曝光锁定、白平衡锁定</strong>、点击对焦、闪光灯状态同步及抗频闪（50/60 Hz）。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>Multi-lens logical zoom</strong> with smooth zoom rail and framing guides (3×3 Grid &amp; Golden Ratio).</span>
+              <span data-i18n="zh"><strong>逻辑多摄平滑变焦</strong>，内置三分法与黄金比例构图参考线。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="showcase reverse">
+        <div class="showcase-media">
+          <div class="stitch-visual">
+            <div class="timeline-row">
+              <div class="clip-tile"><span>CLIP 01</span><small>00:08 · Trim</small></div>
+              <div class="clip-tile"><span>CLIP 02</span><small>00:05 · Kept</small></div>
+              <div class="clip-tile"><span>CLIP 03</span><small>00:12 · Kept</small></div>
+              <div class="clip-tile"><span>CLIP 04</span><small>00:06 · Kept</small></div>
+            </div>
+            <div class="stitch-arrow">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              <span data-i18n="en">Media3 Lossless Concatenation</span>
+              <span data-i18n="zh">Media3 无损高速拼接</span>
+            </div>
+            <div class="output-bar">
+              <span>STICHCAM_EXPORT.MP4</span>
+              <span>00:31 · 1080p</span>
+            </div>
+          </div>
+        </div>
+        <div class="showcase-copy">
+          <span class="eyebrow"><span data-i18n="en">Timeline &amp; Export</span><span data-i18n="zh">时间轴与导出</span></span>
+          <h3 data-i18n="en">Trim, split, reorder, and export without waiting</h3>
+          <h3 data-i18n="zh">裁剪、分割、排序，极速合并导出</h3>
+          <p data-i18n="en">Every project keeps your takes organized with non-destructive editing and smart export preflight checks before anything is written to your gallery.</p>
+          <p data-i18n="zh">每个项目独立管理素材，支持非破坏性编辑与导出前智能校验，原片始终安全保留至确认完成。</p>
+          <ul class="check-list">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>HEVC &amp; H.264</strong> codec options with selectable bitrates from 5 Mbps to 15 Mbps.</span>
+              <span data-i18n="zh"><strong>HEVC 与 H.264</strong> 双编码可选，支持 5–15 Mbps 多档码率。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>Undo / Redo &amp; soft delete</strong> protect your footage while refining the cut.</span>
+              <span data-i18n="zh"><strong>撤销/重做与软删除机制</strong>，剪辑过程中随时反悔，误删无忧。</span>
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
+              <span data-i18n="en"><strong>Marked batch export</strong> lets you export only selected clips from the timeline in order.</span>
+              <span data-i18n="zh"><strong>标记导出</strong>功能，下拉标记片段即可按顺序仅导出所选内容。</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          </div>
+          <h4 data-i18n="en">Multiple Projects &amp; Quick Project</h4>
+          <h4 data-i18n="zh">多项目管理与快速项目</h4>
+          <p data-i18n="en">Separate shoots into dedicated projects or use Quick Project for fast capture-and-clear workflows.</p>
+          <p data-i18n="zh">支持多项目独立归档，也提供“快速项目”方便即拍即导出并一键清空。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h4 data-i18n="en">Hold-to-Confirm Safety</h4>
+          <h4 data-i18n="zh">长按转圈防误触</h4>
+          <p data-i18n="en">Clear-all and export-and-clear actions use a visual circular progress ring before triggering.</p>
+          <p data-i18n="zh">清空与导出并清空等高风险操作配备圆形进度反馈，杜绝误触。</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h4 data-i18n="en">Optional Local GPS Tagging</h4>
+          <h4 data-i18n="zh">可选本地定位标记</h4>
+          <p data-i18n="en">Optionally embed EXIF GPS tags into captured photos and suggest project names — strictly on device.</p>
+          <p data-i18n="zh">可选在本地为照片写入 EXIF GPS 坐标并建议项目名称，绝不上传云端。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section container">
+      <div class="section-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">Simple Pricing</span><span data-i18n="zh">透明定价</span></span>
+        <h2>
+          <span data-i18n="en">Free to shoot &amp; edit. One-time Pro unlock.</span>
+          <span data-i18n="zh">免费拍摄与剪辑，一次买断解锁 Pro。</span>
+        </h2>
+        <p>
+          <span data-i18n="en">No subscriptions, no ads, and no watermarks. Try the complete workflow free, and upgrade only if you export videos longer than 60 seconds.</span>
+          <span data-i18n="zh">无自动续费订阅、无广告、无水印。完整功能免费体验，仅在需要导出超过 60 秒的长视频时按需买断。</span>
+        </p>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <span class="price-tier" data-i18n="en">Free</span>
+          <span class="price-tier" data-i18n="zh">免费版</span>
+          <div class="price-amount">
+            <strong>$0</strong>
+            <span data-i18n="en">forever</span>
+            <span data-i18n="zh">永久免费</span>
+          </div>
+          <p class="price-desc" data-i18n="en">Everything you need for short clips and daily stories.</p>
+          <p class="price-desc" data-i18n="zh">满足日常短片段记录与快速拼接需求。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Full camera controls, zoom &amp; stabilization</span><span data-i18n="zh">完整相机控制、变焦与防抖</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Trim, split, reorder, undo/redo</span><span data-i18n="zh">裁剪、分割、排序与撤销/重做</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Up to <strong>60 seconds</strong> per export</span><span data-i18n="zh">单次导出上限 <strong>60 秒</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">No watermark, no ads, no account</span><span data-i18n="zh">无水印、无广告、无需登录</span></li>
+          </ul>
+          <a class="btn btn-secondary" href="#support"><span data-i18n="en">Learn More</span><span data-i18n="zh">了解更多</span></a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-tier" data-i18n="en">StichCam Pro</span>
+          <span class="price-tier" data-i18n="zh">StichCam Pro 买断版</span>
+          <div class="price-amount">
+            <strong data-i18n="en">One-Time</strong>
+            <strong data-i18n="zh">一次买断</strong>
+            <span data-i18n="en">via Google Play</span>
+            <span data-i18n="zh">Google Play 结算</span>
+          </div>
+          <p class="price-desc" data-i18n="en">Pay once, keep forever. No recurring subscription.</p>
+          <p class="price-desc" data-i18n="zh">一次购买永久生效，不含任何续费订阅。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Everything in Free</span><span data-i18n="zh">包含免费版全部功能</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en"><strong>Unlimited export duration</strong></span><span data-i18n="zh"><strong>无限导出时长</strong>（解除 60 秒限制）</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Restore purchases on the same Google account</span><span data-i18n="zh">同一 Google 账号支持跨设备恢复购买</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg><span data-i18n="en">Includes future app updates</span><span data-i18n="zh">包含后续版本更新</span></li>
+          </ul>
+          <a class="btn btn-primary" href="terms.html"><span data-i18n="en">Purchase Terms</span><span data-i18n="zh">查看购买条款</span></a>
+        </div>
+      </div>
+      <p class="price-note">
+        <span data-i18n="en">Actual local pricing, taxes, and refunds are displayed and managed exclusively by Google Play at checkout.</span>
+        <span data-i18n="zh">具体地区价格、税费及退款政策均以 Google Play 结账页面显示与商店条款为准。</span>
+      </p>
+    </section>
+
+    <!-- Privacy & Compliance -->
+    <section class="section container">
+      <div class="privacy-banner">
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">Privacy by Design</span><span data-i18n="zh">隐私与权限透明</span></span>
+          <h3 data-i18n="en">Your footage never leaves your device.</h3>
+          <h3 data-i18n="zh">你的视频素材永远留在本地。</h3>
+          <p data-i18n="en">StichCam runs recording, editing, location tagging, and export locally. We have no user accounts, no cloud storage servers, and no ad trackers.</p>
+          <p data-i18n="zh">录制、剪辑、定位标记与导出全部在本地完成。无账号系统、无云端存储服务器、无广告追踪 SDK。</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+            <a class="btn btn-primary" href="privacy.html"><span data-i18n="en">Read Privacy Policy</span><span data-i18n="zh">阅读完整隐私政策</span></a>
+            <a class="btn btn-secondary" href="licenses.html"><span data-i18n="en">Open-Source Licenses</span><span data-i18n="zh">开源许可</span></a>
+          </div>
+        </div>
+        <div class="perm-chips">
+          <div class="perm-chip">
+            <strong>CAMERA &amp; RECORD_AUDIO</strong>
+            <span data-i18n="en">Live preview and video/audio recording only.</span>
+            <span data-i18n="zh">仅用于相机预览及音视频录制。</span>
+          </div>
+          <div class="perm-chip">
+            <strong>LOCATION (Optional)</strong>
+            <span data-i18n="en">Local EXIF GPS tagging &amp; project name suggestion.</span>
+            <span data-i18n="zh">可选权限，仅本地写入照片 EXIF 与建议项目名。</span>
+          </div>
+          <div class="perm-chip">
+            <strong>Storage (API ≤ 28) &amp; Vibrate</strong>
+            <span data-i18n="en">Saving exports on legacy Android and haptic feedback.</span>
+            <span data-i18n="zh">用于旧版 Android 保存导出文件与震动反馈。</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container">
+      <div class="section-header">
+        <span class="eyebrow"><span class="eyebrow-dot"></span>FAQ</span>
+        <h2 data-i18n="en">Frequently asked questions</h2>
+        <h2 data-i18n="zh">常见问题</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="en">Is StichCam Pro a subscription?</span>
+            <span data-i18n="zh">StichCam Pro 是订阅制吗？</span>
+          </summary>
+          <p data-i18n="en">No. StichCam Pro is a one-time in-app purchase processed through Google Play Billing. Pay once to permanently remove the 60-second export limit.</p>
+          <p data-i18n="zh">不是。StichCam Pro 是通过 Google Play 结算的一次性买断内购，购买一次即可永久解除 60 秒导出上限。</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="en">Does StichCam upload my videos or collect personal data?</span>
+            <span data-i18n="zh">StichCam 会上传视频或收集个人数据吗？</span>
+          </summary>
+          <p data-i18n="en">Never. All recording, editing, optional EXIF location tagging, and video export happen locally on your device. See our <a href="privacy.html" style="color: var(--accent-bright);">Privacy Policy</a> for full details.</p>
+          <p data-i18n="zh">不会。所有录制、剪辑、可选定位标记与导出均在你的设备本地完成。详见 <a href="privacy.html" style="color: var(--accent-bright);">隐私政策</a>。</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="en">Why are recording specs locked after the first clip?</span>
+            <span data-i18n="zh">为什么拍完第一段后项目规格会锁定？</span>
+          </summary>
+          <p data-i18n="en">Keeping resolution, frame rate, codec, and bitrate consistent across clips lets StichCam concatenate unedited segments quickly without re-encoding or losing quality.</p>
+          <p data-i18n="zh">保持同一项目内分辨率、帧率、编码和码率一致，才能让未裁剪片段无需重编码即可高速无损拼接。</p>
+        </details>
+        <details class="faq-item">
+          <summary>
+            <span data-i18n="en">How do I restore my Pro purchase on a new phone?</span>
+            <span data-i18n="zh">换手机后怎么恢复 Pro 购买权益？</span>
+          </summary>
+          <p data-i18n="en">Sign in with the same Google account used for the original purchase, open Settings → About → Restore purchases, and Google Play will sync your entitlement.</p>
+          <p data-i18n="zh">在设备上登录原购买使用的 Google 账号，打开应用内“设置 → 关于 → 恢复购买”，即可自动同步权益。</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section id="support" class="section container">
+      <div class="support-card">
+        <h2 data-i18n="en">Support &amp; Compatibility Reports</h2>
+        <h2 data-i18n="zh">技术支持与机型反馈</h2>
+        <p data-i18n="en">Have a question, feature suggestion, or device compatibility report? Reach out directly to the developer — we read every email.</p>
+        <p data-i18n="zh">如有使用疑问、功能建议或机型兼容性反馈，欢迎直接发邮件联系开发者。</p>
+        <a class="btn btn-primary" href="mailto:likethe265@126.com?subject=StichCam%20Support">likethe265@126.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 StichCam · Wan Yu</span>
+      <div class="footer-links">
+        <a href="privacy.html"><span data-i18n="en">Privacy Policy</span><span data-i18n="zh">隐私政策</span></a>
+        <a href="terms.html"><span data-i18n="en">User Agreement</span><span data-i18n="zh">用户协议</span></a>
+        <a href="licenses.html"><span data-i18n="en">Open-Source Licenses</span><span data-i18n="zh">开源许可</span></a>
+        <a href="mailto:likethe265@126.com"><span data-i18n="en">Contact</span><span data-i18n="zh">联系我们</span></a>
+      </div>
+    </div>
+  </footer>
+  <script src="lang.js"></script>
+</body>
+</html>
