@@ -270,7 +270,7 @@ img {
   position: relative;
 }
 
-/* Soft diagonal logo-angle cobalt beam that fades smoothly on all four sides (no hard cutoffs) */
+/* Soft diagonal logo-angle cobalt beam that fades smoothly on all four sides (no dots, no hard cutoffs) */
 .hero::before {
   content: "";
   position: absolute;
@@ -283,30 +283,13 @@ img {
     linear-gradient(
       114deg,
       transparent 16%,
-      rgba(5, 42, 106, 0.34) 24%,
-      rgba(69, 133, 247, 0.16) 48%,
-      rgba(5, 42, 106, 0.24) 64%,
+      rgba(5, 42, 106, 0.36) 24%,
+      rgba(69, 133, 247, 0.18) 48%,
+      rgba(5, 42, 106, 0.26) 64%,
       transparent 76%
     );
   mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
   -webkit-mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ONE single clean layer of large halftone dots centered behind Hero, smoothly fading to both edges */
-.hero::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: min(1040px, 100vw);
-  height: 620px;
-  transform: translateX(-50%);
-  background-image: radial-gradient(circle, rgba(117, 168, 255, 0.26) 4.2px, transparent 4.6px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 52% 54% at 50% 38%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 52% 54% at 50% 38%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 80%);
   pointer-events: none;
   z-index: 0;
 }
