@@ -518,16 +518,21 @@ img {
 }
 
 .step-card {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background:
+    radial-gradient(ellipse 95% 65% at 50% -18%, rgba(69, 133, 247, 0.14), transparent 68%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.22) 0%, #0b0e15 66%);
+  border: 1px solid rgba(117, 168, 255, 0.16);
   border-radius: var(--radius-lg);
   padding: 34px 28px;
-  transition: background 0.24s ease, border-color 0.24s ease;
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .step-card:hover {
-  background: var(--surface-hover);
-  border-color: rgba(255, 255, 255, 0.09);
+  background:
+    radial-gradient(ellipse 95% 70% at 50% -14%, rgba(69, 133, 247, 0.20), transparent 68%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.30) 0%, #0e131d 68%);
+  border-color: rgba(117, 168, 255, 0.30);
+  transform: translateY(-2px);
 }
 
 .step-num {
@@ -566,16 +571,20 @@ img {
 }
 
 .feature-card {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  background:
+    radial-gradient(ellipse 95% 62% at 50% -20%, rgba(69, 133, 247, 0.12), transparent 68%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.20) 0%, #0b0e15 68%);
+  border: 1px solid rgba(117, 168, 255, 0.14);
   border-radius: var(--radius-lg);
   padding: 30px 26px;
-  transition: background 0.24s ease, border-color 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: background 0.28s ease, border-color 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .feature-card:hover {
-  background: var(--surface-hover);
-  border-color: rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(ellipse 95% 68% at 50% -14%, rgba(69, 133, 247, 0.19), transparent 68%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.28) 0%, #0e131d 70%);
+  border-color: rgba(117, 168, 255, 0.28);
   transform: translateY(-2px);
 }
 
@@ -620,8 +629,10 @@ img {
 }
 
 .price-card {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(ellipse 95% 62% at 50% -18%, rgba(218, 236, 255, 0.08), transparent 66%),
+    linear-gradient(180deg, rgba(20, 26, 38, 0.65) 0%, #0b0e15 68%);
+  border: 1px solid rgba(218, 236, 255, 0.12);
   border-radius: var(--radius-lg);
   padding: 40px 34px;
   display: flex;
@@ -715,8 +726,10 @@ img {
 
 /* Privacy Summary Strip */
 .privacy-banner {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(ellipse 85% 70% at 15% -12%, rgba(69, 133, 247, 0.16), transparent 64%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.24) 0%, #0b0e15 70%);
+  border: 1px solid rgba(117, 168, 255, 0.18);
   border-radius: var(--radius-lg);
   padding: 48px 42px;
   display: grid;
@@ -879,8 +892,10 @@ img {
 }
 
 .legal-card {
-  background: var(--surface);
-  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    radial-gradient(ellipse 85% 42% at 50% -10%, rgba(69, 133, 247, 0.10), transparent 66%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.16) 0%, #0b0e15 48%);
+  border: 1px solid rgba(117, 168, 255, 0.14);
   border-radius: var(--radius-lg);
   padding: 38px 36px;
 }
