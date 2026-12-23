@@ -6,7 +6,7 @@
   <title>StichCam — Stop-and-Go Segmented Video Camera for Android</title>
   <meta name="description" content="StichCam is an offline-first Android camera app built for stop-and-go shooting. Create multiple themed projects, make quick trims, and export at high speed with fixed-bitrate lossless stitching." />
   <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=8" />
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
   <style>
     /* Apple-inspired minimal showcase: 3 realistic OPPO-style phones floating directly on the dark canvas */
     .showcase-wrap {
@@ -19,16 +19,30 @@
       content: "";
       position: absolute;
       left: 50%;
-      top: 42%;
-      width: min(920px, 95%);
-      height: 460px;
+      top: 44%;
+      width: min(960px, 96%);
+      height: 500px;
       transform: translate(-50%, -50%);
       background:
-        radial-gradient(ellipse 46% 52% at 50% 48%, rgba(59, 130, 246, 0.14), transparent 72%),
-        radial-gradient(ellipse 30% 40% at 50% 72%, rgba(217, 178, 111, 0.06), transparent 70%);
-      filter: blur(28px);
+        radial-gradient(ellipse 42% 48% at 32% 46%, rgba(69, 133, 247, 0.19), transparent 70%),
+        radial-gradient(ellipse 46% 52% at 58% 50%, rgba(5, 42, 106, 0.42), transparent 74%);
+      filter: blur(34px);
       pointer-events: none;
       z-index: 0;
+    }
+    /* Iconic oversized transparent foreground logo glowing subtly behind the 3 phones */
+    .showcase-watermark {
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(760px, 88vw);
+      height: auto;
+      transform: translate(-50%, -50%);
+      opacity: 0.08;
+      filter: blur(1px) saturate(1.2);
+      pointer-events: none;
+      z-index: 0;
+      user-select: none;
     }
     .hero-phones {
       position: relative;
@@ -186,6 +200,9 @@
   <main>
     <!-- Hero -->
     <section class="hero container">
+      <div class="hero-mark-stage" aria-hidden="true">
+        <img class="hero-mark-img" src="assets/stichcam-mark.png?v=10" alt="" width="132" height="99" />
+      </div>
       <span class="eyebrow">
         <span class="eyebrow-dot"></span>
         <span data-i18n="en">Android Stop-and-Go Camera</span>
@@ -234,6 +251,7 @@
 
       <!-- 3 Real Unmodified Screenshots in Sleek OPPO-Style Hardware Frames -->
       <div class="showcase-wrap">
+        <img class="showcase-watermark" src="assets/stichcam-mark.png?v=10" alt="" aria-hidden="true" />
         <div class="hero-phones">
           <!-- Phone 1: My Projects -->
           <div class="device-col">
@@ -531,6 +549,7 @@
     <!-- Support -->
     <section id="support" class="section container">
       <div class="support-card">
+        <img class="support-mark" src="assets/stichcam-mark.png?v=10" alt="StichCam emblem" width="68" height="51" />
         <h2 data-i18n="en">Support &amp; Compatibility Reports</h2>
         <h2 data-i18n="zh">技术支持与机型反馈</h2>
         <p data-i18n="en">Have a question, feature suggestion, or device compatibility report? Reach out directly to the developer — we read every email.</p>
