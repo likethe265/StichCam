@@ -46,31 +46,11 @@ body {
   position: relative;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse 68% 36% at 50% -6%, rgba(69, 133, 247, 0.2), transparent 62%),
-    radial-gradient(ellipse 56% 32% at 50% 6%, rgba(5, 42, 106, 0.42), transparent 68%),
+    radial-gradient(ellipse 70% 34% at 50% -4%, rgba(69, 133, 247, 0.2), transparent 62%),
+    radial-gradient(ellipse 56% 30% at 50% 6%, rgba(5, 42, 106, 0.42), transparent 68%),
     var(--bg);
   color: var(--text);
   min-height: 100vh;
-}
-
-/* Bold staggered graphic halftone dots (大波点) echoing the reference poster style */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, rgba(69, 133, 247, 0.28) 4.2px, transparent 4.6px),
-    radial-gradient(circle, rgba(218, 236, 255, 0.20) 3.4px, transparent 3.8px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
-  mask-image:
-    radial-gradient(ellipse 56% 58% at 8% 18%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 78%),
-    radial-gradient(ellipse 52% 54% at 92% 16%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
-  -webkit-mask-image:
-    radial-gradient(ellipse 56% 58% at 8% 18%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 78%),
-    radial-gradient(ellipse 52% 54% at 92% 16%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 main,
@@ -280,60 +260,53 @@ img {
   letter-spacing: -0.01em;
 }
 
-/* Hero — strictly centered vertical stack with logo-angle color-block + halftone dot accent */
+/* Hero — clean vertical stack with ONE unified centered halftone dot glow fading smoothly outward */
 .hero {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 64px 0 80px;
+  padding: 52px 0 68px;
   text-align: center;
   position: relative;
 }
 
-/* Hero diagonal color-block slash with crisp large halftone dots */
+/* Soft diagonal logo-angle cobalt beam that fades smoothly on all four sides (no hard cutoffs) */
 .hero::before {
   content: "";
   position: absolute;
-  top: -18px;
+  top: -24px;
   left: 50%;
-  width: min(1240px, 118vw);
-  height: 600px;
+  width: min(1320px, 100vw);
+  height: 760px;
   transform: translateX(-50%);
   background:
     linear-gradient(
-      112deg,
-      transparent 0%,
-      transparent 13%,
-      rgba(5, 42, 106, 0.46) 13.2%,
-      rgba(5, 42, 106, 0.34) 44%,
-      rgba(69, 133, 247, 0.24) 44.2%,
-      rgba(69, 133, 247, 0.12) 56%,
-      transparent 56.3%,
-      transparent 100%
+      114deg,
+      transparent 16%,
+      rgba(5, 42, 106, 0.34) 24%,
+      rgba(69, 133, 247, 0.16) 48%,
+      rgba(5, 42, 106, 0.24) 64%,
+      transparent 76%
     );
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 64%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 64%, transparent 100%);
+  mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
   pointer-events: none;
   z-index: 0;
 }
 
+/* ONE single clean layer of large halftone dots centered behind Hero, smoothly fading to both edges */
 .hero::after {
   content: "";
   position: absolute;
-  top: -12px;
+  top: 0;
   left: 50%;
-  width: min(1240px, 118vw);
-  height: 580px;
+  width: min(1040px, 100vw);
+  height: 620px;
   transform: translateX(-50%);
-  background-image:
-    radial-gradient(circle, rgba(218, 236, 255, 0.22) 5.5px, transparent 6px),
-    radial-gradient(circle, rgba(69, 133, 247, 0.30) 4.5px, transparent 5px);
-  background-size: 36px 36px;
-  background-position: 0 0, 18px 18px;
-  mask-image:
-    linear-gradient(112deg, transparent 13%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.5) 56%, transparent 62%);
-  -webkit-mask-image:
-    linear-gradient(112deg, transparent 13%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.5) 56%, transparent 62%);
+  background-image: radial-gradient(circle, rgba(117, 168, 255, 0.26) 4.2px, transparent 4.6px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 52% 54% at 50% 38%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 80%);
+  -webkit-mask-image: radial-gradient(ellipse 52% 54% at 50% 38%, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.42) 52%, transparent 80%);
   pointer-events: none;
   z-index: 0;
 }
@@ -349,14 +322,14 @@ img {
   align-items: center;
   justify-content: center;
   width: fit-content;
-  margin: 0 auto 18px;
-  padding: 12px 22px;
+  margin: 0 auto 14px;
+  padding: 10px 20px;
 }
 
 .hero-mark-stage::before {
   content: "";
   position: absolute;
-  inset: -18px -30px;
+  inset: -16px -28px;
   border-radius: 999px;
   background:
     radial-gradient(circle at 38% 52%, rgba(69, 133, 247, 0.44) 0%, transparent 56%),
@@ -369,7 +342,7 @@ img {
 .hero-mark-img {
   position: relative;
   z-index: 1;
-  width: clamp(92px, 11vw, 128px);
+  width: clamp(86px, 10vw, 114px);
   height: auto;
   filter:
     drop-shadow(0 20px 36px rgba(5, 42, 106, 0.65))
@@ -387,7 +360,7 @@ img {
 .hero .eyebrow {
   display: inline-flex;
   justify-content: center;
-  margin: 0 auto 8px;
+  margin: 0 auto 10px;
 }
 
 /* Formal top-right QR code card (official brochure feel) */
@@ -400,15 +373,15 @@ img {
   flex-direction: column;
   align-items: center;
   gap: 8px;
-  padding: 10px 10px 11px;
+  padding: 10px 10px 13px;
   border-radius: 18px;
-  background: rgba(11, 15, 24, 0.72);
+  background: rgba(11, 15, 24, 0.78);
   backdrop-filter: saturate(160%) blur(18px);
   -webkit-backdrop-filter: saturate(160%) blur(18px);
-  border: 1px solid rgba(218, 236, 255, 0.16);
+  border: 1px solid rgba(218, 236, 255, 0.18);
   box-shadow:
-    0 18px 40px rgba(0, 0, 0, 0.5),
-    0 0 0 1px rgba(69, 133, 247, 0.12),
+    0 18px 40px rgba(0, 0, 0, 0.55),
+    0 0 0 1px rgba(69, 133, 247, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.08);
   transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease;
 }
@@ -435,20 +408,20 @@ img {
 }
 
 .hero-qr-label {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 600;
-  letter-spacing: 0.03em;
-  color: var(--brand-ice);
-  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: #eef5ff;
+  line-height: 1.3;
   white-space: nowrap;
 }
 
 .hero-qr-sub {
-  font-size: 0.62rem;
-  color: var(--text-soft);
+  font-size: 0.65rem;
+  color: #a6b4c8;
   letter-spacing: 0.02em;
-  line-height: 1;
-  margin-top: -4px;
+  line-height: 1.25;
+  margin-top: 2px;
 }
 
 @media (max-width: 1020px) {
@@ -477,12 +450,12 @@ img {
 }
 
 .hero h1 {
-  font-size: clamp(2.65rem, 6vw, 4.5rem);
+  font-size: clamp(2.4rem, 5vw, 3.85rem);
   font-weight: 700;
-  line-height: 1.05;
-  letter-spacing: -0.042em;
-  margin: 16px auto 22px;
-  max-width: 860px;
+  line-height: 1.07;
+  letter-spacing: -0.04em;
+  margin: 10px auto 18px;
+  max-width: 960px;
   background: linear-gradient(180deg, #ffffff 0%, #daecff 100%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -497,11 +470,11 @@ img {
 }
 
 .hero-sub {
-  max-width: 610px;
-  margin: 0 auto 34px;
-  font-size: clamp(1.05rem, 1.8vw, 1.24rem);
-  line-height: 1.5;
-  letter-spacing: -0.015em;
+  max-width: 660px;
+  margin: 0 auto 28px;
+  font-size: clamp(1rem, 1.55vw, 1.16rem);
+  line-height: 1.52;
+  letter-spacing: -0.012em;
   color: var(--text-muted);
   font-weight: 400;
 }
@@ -659,17 +632,10 @@ img {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle, rgba(218, 236, 255, 0.16) 3.8px, transparent 4.2px) 0 0 / 26px 26px,
-    radial-gradient(circle, rgba(69, 133, 247, 0.22) 3px, transparent 3.4px) 13px 13px / 26px 26px,
-    linear-gradient(
-      118deg,
-      rgba(69, 133, 247, 0.28) 0%,
-      rgba(5, 42, 106, 0.44) 46%,
-      #0c121e 46.5%,
-      #0b1019 100%
-    );
-  border-color: rgba(69, 133, 247, 0.48);
-  box-shadow: 0 32px 76px rgba(5, 42, 106, 0.34);
+    radial-gradient(ellipse 95% 70% at 50% -14%, rgba(69, 133, 247, 0.24), transparent 66%),
+    linear-gradient(180deg, rgba(5, 42, 106, 0.34) 0%, #0d121c 64%);
+  border-color: rgba(69, 133, 247, 0.44);
+  box-shadow: 0 32px 76px rgba(5, 42, 106, 0.3);
 }
 
 .price-tier {
@@ -851,42 +817,18 @@ img {
   max-width: 680px;
 }
 
-/* Support CTA — bold diagonal color-block + halftone dot texture */
+/* Support CTA — smooth cobalt glow with zero harsh dot clash */
 .support-card {
   position: relative;
   overflow: hidden;
   text-align: center;
   padding: 76px 28px;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(69, 133, 247, 0.28);
+  border: 1px solid rgba(69, 133, 247, 0.26);
   background:
-    linear-gradient(
-      115deg,
-      rgba(5, 42, 106, 0.56) 0%,
-      rgba(5, 42, 106, 0.42) 34%,
-      rgba(69, 133, 247, 0.16) 34.4%,
-      rgba(69, 133, 247, 0.08) 52%,
-      var(--surface) 52.4%
-    );
-}
-
-.support-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    radial-gradient(circle, rgba(218, 236, 255, 0.22) 4.8px, transparent 5.2px),
-    radial-gradient(circle, rgba(69, 133, 247, 0.28) 3.8px, transparent 4.2px);
-  background-size: 30px 30px;
-  background-position: 0 0, 15px 15px;
-  mask-image:
-    radial-gradient(circle at 12% 24%, rgba(0, 0, 0, 0.9), transparent 46%),
-    radial-gradient(circle at 88% 80%, rgba(0, 0, 0, 0.8), transparent 44%);
-  -webkit-mask-image:
-    radial-gradient(circle at 12% 24%, rgba(0, 0, 0, 0.9), transparent 46%),
-    radial-gradient(circle at 88% 80%, rgba(0, 0, 0, 0.8), transparent 44%);
-  pointer-events: none;
-  z-index: 0;
+    radial-gradient(ellipse 68% 76% at 50% -6%, rgba(69, 133, 247, 0.22), transparent 62%),
+    radial-gradient(ellipse 62% 70% at 50% 10%, rgba(5, 42, 106, 0.48), transparent 72%),
+    var(--surface);
 }
 
 .support-card > * {
