@@ -5,84 +5,452 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StichCam — Stop-and-Go Segmented Video Camera for Android</title>
   <meta name="description" content="StichCam is an offline-first Android camera app built for stop-and-go shooting. Create multiple themed projects, make quick trims, and export at high speed with fixed-bitrate lossless stitching." />
-  <link rel="icon" type="image/png" href="assets/stichcam-logo.png" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=4" />
+  <link rel="stylesheet" href="styles.css?v=4" />
   <style>
+    /* Crisp interactive phone mockups modeled faithfully on real StichCam UI */
     .hero-phones {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 24px;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
       align-items: center;
     }
-    .phone-shot {
+    .phone-frame {
       background: #0a0c0f;
       border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 30px;
+      border-radius: 34px;
       padding: 10px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65);
       transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .phone-shot:hover {
+    .phone-frame:hover {
       transform: translateY(-4px);
       border-color: rgba(96, 165, 250, 0.45);
     }
-    .phone-shot.center {
-      transform: scale(1.04);
-      border-color: rgba(217, 178, 111, 0.42);
-      box-shadow: 0 32px 84px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(217, 178, 111, 0.12);
+    .phone-frame.center {
+      transform: scale(1.05);
+      border-color: rgba(217, 178, 111, 0.48);
+      box-shadow: 0 34px 86px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(217, 178, 111, 0.14);
     }
-    .phone-shot.center:hover {
-      transform: scale(1.04) translateY(-4px);
+    .phone-frame.center:hover {
+      transform: scale(1.05) translateY(-4px);
     }
-    .phone-shot img {
-      width: 100%;
-      height: auto;
-      border-radius: 22px;
-      display: block;
+    .phone-screen {
+      aspect-ratio: 9 / 19.2;
+      border-radius: 25px;
+      overflow: hidden;
+      background: #07090b;
+      color: #f4f6f8;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      position: relative;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif;
     }
     .phone-caption {
-      margin-top: 12px;
-      font-size: 0.84rem;
+      margin-top: 14px;
+      font-size: 0.85rem;
       color: var(--text-muted);
       text-align: center;
       font-weight: 500;
     }
-    .showcase-phone {
-      max-width: 320px;
-      margin: 0 auto;
-      background: #0a0c0f;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 32px;
+    .mock-appbar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 16px 12px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .mock-back {
+      opacity: 0.85;
+      font-size: 1rem;
+      line-height: 1;
+    }
+    /* Phone 1: My Projects */
+    .mock-projects-grid {
+      padding: 4px 12px 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      flex: 1;
+      align-content: start;
+    }
+    .mock-proj {
+      border-radius: 14px;
       padding: 10px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.62);
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(155deg, rgba(255,255,255,0.08), rgba(15,18,24,0.92));
+      position: relative;
+      overflow: hidden;
     }
-    .showcase-phone img {
-      width: 100%;
-      height: auto;
-      border-radius: 24px;
-      display: block;
+    .mock-proj.quick {
+      border-color: rgba(239, 68, 68, 0.55);
+      background: linear-gradient(155deg, rgba(120, 72, 56, 0.45), rgba(15, 16, 20, 0.95));
     }
-    .gold-pill {
+    .mock-proj.tokyo {
+      background: linear-gradient(155deg, rgba(59, 130, 246, 0.36), rgba(15, 20, 32, 0.95));
+    }
+    .mock-proj.coffee {
+      background: linear-gradient(155deg, rgba(180, 128, 72, 0.38), rgba(20, 16, 14, 0.95));
+    }
+    .mock-proj.ride {
+      background: linear-gradient(155deg, rgba(16, 185, 129, 0.34), rgba(12, 22, 20, 0.95));
+    }
+    .mock-proj.harbor {
+      background: linear-gradient(155deg, rgba(168, 85, 247, 0.32), rgba(16, 14, 26, 0.95));
+    }
+    .mock-proj.add {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.02);
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 300;
+    }
+    .mock-orient-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      color: var(--gold);
+      gap: 4px;
+      align-self: flex-start;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.48);
+      font-size: 0.56rem;
+      color: #e5e7eb;
       font-weight: 600;
-      font-size: 0.88rem;
     }
-    @media (max-width: 780px) {
+    .mock-orient-pill.p { color: #f87171; }
+    .mock-orient-pill.l { color: #60a5fa; }
+    .mock-proj-title {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #f4f6f8;
+      line-height: 1.2;
+    }
+    .mock-proj.quick .mock-proj-title {
+      color: #d9b26f;
+    }
+    .mock-proj-meta {
+      font-size: 0.56rem;
+      color: rgba(255, 255, 255, 0.68);
+      margin-top: 2px;
+    }
+    .mock-home-ind {
+      width: 90px;
+      height: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+      margin: auto auto 8px;
+    }
+    /* Phone 2: Live Camera Viewfinder */
+    .mock-cam-bg {
+      flex: 1;
+      position: relative;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(251, 191, 36, 0.32), transparent 40%),
+        radial-gradient(circle at 28% 36%, rgba(96, 165, 250, 0.28), transparent 48%),
+        linear-gradient(180deg, #1b2838 0%, #2c3e50 38%, #4b3d33 66%, #181a1f 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px 10px 8px;
+    }
+    .mock-cam-bg::before {
+      content: "";
+      position: absolute;
+      inset: 58px 0 38px;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.16) 1px, transparent 1px);
+      background-size: 33.333% 33.333%;
+      pointer-events: none;
+    }
+    /* Subtle abstract horizon silhouette so viewfinder feels alive & calm */
+    .mock-horizon {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 84px;
+      height: 110px;
+      background:
+        linear-gradient(180deg, transparent 0%, rgba(10, 12, 16, 0.55) 100%);
+      pointer-events: none;
+    }
+    .mock-cam-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.62rem;
+      font-weight: 600;
+      padding: 2px 4px 6px;
+    }
+    .mock-cam-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .mock-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+    .mock-hud {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      padding: 6px 4px;
+      border-radius: 10px;
+      background: rgba(8, 10, 12, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(8px);
+      text-align: center;
+    }
+    .mock-hud div strong {
+      display: block;
+      font-size: 0.6rem;
+      color: #f4f6f8;
+      line-height: 1.25;
+    }
+    .mock-hud div strong.g { color: #d9b26f; }
+    .mock-hud div span {
+      display: block;
+      font-size: 0.45rem;
+      color: rgba(255, 255, 255, 0.65);
+    }
+    .mock-cam-lower {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    .mock-zoom-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+    }
+    .mock-zoom-pills {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(8, 10, 12, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.56rem;
+      font-weight: 700;
+    }
+    .mock-zoom-pills span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .mock-zoom-pills span.active {
+      background: rgba(255, 255, 255, 0.18);
+      color: #d9b26f;
+    }
+    .mock-icon-row {
+      width: 100%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      font-size: 0.56rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      padding-top: 2px;
+    }
+    .mock-cam-bar {
+      background: #0b0d10;
+      padding: 14px 14px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mock-shutter-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .mock-round-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.05);
+      display: grid;
+      place-items: center;
+      font-size: 0.65rem;
+      color: rgba(255, 255, 255, 0.82);
+    }
+    .mock-shutter {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px dashed rgba(255, 255, 255, 0.48);
+      display: grid;
+      place-items: center;
+    }
+    .mock-shutter-inner {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2.5px solid #dc2626;
+      background: #0b0d10;
+    }
+    /* Phone 3: Recording Settings (complete, never clipped) */
+    .mock-settings-body {
+      padding: 2px 12px 10px;
+      display: grid;
+      gap: 9px;
+      flex: 1;
+      align-content: start;
+    }
+    .mock-pro-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid rgba(217, 178, 111, 0.28);
+    }
+    .mock-pro-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(217, 178, 111, 0.18);
+      color: #d9b26f;
+      display: grid;
+      place-items: center;
+      font-size: 0.8rem;
+      flex: 0 0 28px;
+    }
+    .mock-pro-card strong {
+      display: block;
+      font-size: 0.68rem;
+      color: #fff;
+    }
+    .mock-pro-card span {
+      display: block;
+      font-size: 0.52rem;
+      color: rgba(255, 255, 255, 0.62);
+    }
+    .mock-set-group {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: grid;
+      gap: 10px;
+    }
+    .mock-set-note {
+      font-size: 0.51rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.35;
+    }
+    .mock-set-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .mock-set-row strong {
+      display: block;
+      font-size: 0.64rem;
+      color: #f4f6f8;
+      line-height: 1.25;
+    }
+    .mock-set-row small {
+      display: block;
+      font-size: 0.49rem;
+      color: rgba(255, 255, 255, 0.55);
+      line-height: 1.3;
+    }
+    .mock-switch {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: #f4f6f8;
+      position: relative;
+      flex: 0 0 28px;
+    }
+    .mock-switch::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0a0c0f;
+      top: 2px;
+      right: 2px;
+    }
+    .mock-slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+    .mock-slider {
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      position: relative;
+      margin: 6px 0 4px;
+    }
+    .mock-slider-fill {
+      width: 30%;
+      height: 100%;
+      border-radius: 999px;
+      background: #ffffff;
+    }
+    .mock-slider-knob {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #ffffff;
+      position: absolute;
+      top: 50%;
+      left: 30%;
+      transform: translate(-50%, -50%);
+    }
+    .mock-slider-scale {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.48rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+    .showcase-phone-wrap {
+      max-width: 290px;
+      margin: 0 auto;
+    }
+    @media (max-width: 820px) {
       .hero-phones {
         grid-template-columns: 1fr;
-        max-width: 320px;
-        gap: 28px;
+        max-width: 300px;
+        gap: 32px;
       }
-      .phone-shot.center {
+      .phone-frame.center {
         transform: none;
         order: -1;
       }
-      .phone-shot.center:hover {
+      .phone-frame.center:hover {
         transform: translateY(-4px);
       }
     }
@@ -92,7 +460,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/stichcam-logo.png" alt="StichCam logo" />
+        <img class="brand-logo" src="assets/stichcam-logo.png?v=4" alt="StichCam logo" width="30" height="30" />
         <span>StichCam</span>
       </a>
       <nav class="nav-links">
@@ -158,27 +526,214 @@
         </span>
       </div>
 
-      <!-- Real App Screenshots -->
+      <!-- 3 Clean, Complete, Polished Phone Mockups -->
       <div class="hero-phones">
+        <!-- Phone 1: Multiple Themed Projects -->
         <div>
-          <div class="phone-shot">
-            <img src="assets/screen-projects.png" alt="StichCam My Projects screen showing themed projects" />
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="mock-appbar">
+                <span class="mock-back">‹</span>
+                <span data-i18n="en">My Projects</span>
+                <span data-i18n="zh">我的项目</span>
+              </div>
+              <div class="mock-projects-grid">
+                <div class="mock-proj quick">
+                  <span class="mock-orient-pill p" data-i18n="en">Portrait</span>
+                  <span class="mock-orient-pill p" data-i18n="zh">竖屏</span>
+                  <div>
+                    <div class="mock-proj-title" data-i18n="en">Quick Project</div>
+                    <div class="mock-proj-title" data-i18n="zh">快速项目</div>
+                    <div class="mock-proj-meta" data-i18n="en">3 clips · 00:19.4</div>
+                    <div class="mock-proj-meta" data-i18n="zh">3 段 · 00:19.4</div>
+                  </div>
+                </div>
+                <div class="mock-proj tokyo">
+                  <span class="mock-orient-pill l" data-i18n="en">Landscape</span>
+                  <span class="mock-orient-pill l" data-i18n="zh">横屏</span>
+                  <div>
+                    <div class="mock-proj-title" data-i18n="en">City Walk</div>
+                    <div class="mock-proj-title" data-i18n="zh">城市漫步</div>
+                    <div class="mock-proj-meta" data-i18n="en">12 clips · 01:28.0</div>
+                    <div class="mock-proj-meta" data-i18n="zh">12 段 · 01:28.0</div>
+                  </div>
+                </div>
+                <div class="mock-proj coffee">
+                  <span class="mock-orient-pill p" data-i18n="en">Portrait</span>
+                  <span class="mock-orient-pill p" data-i18n="zh">竖屏</span>
+                  <div>
+                    <div class="mock-proj-title" data-i18n="en">Coffee Shop</div>
+                    <div class="mock-proj-title" data-i18n="zh">周末探店</div>
+                    <div class="mock-proj-meta" data-i18n="en">7 clips · 00:46.2</div>
+                    <div class="mock-proj-meta" data-i18n="zh">7 段 · 00:46.2</div>
+                  </div>
+                </div>
+                <div class="mock-proj ride">
+                  <span class="mock-orient-pill l" data-i18n="en">Landscape</span>
+                  <span class="mock-orient-pill l" data-i18n="zh">横屏</span>
+                  <div>
+                    <div class="mock-proj-title" data-i18n="en">Park Ride</div>
+                    <div class="mock-proj-title" data-i18n="zh">公园骑行</div>
+                    <div class="mock-proj-meta" data-i18n="en">9 clips · 01:05.8</div>
+                    <div class="mock-proj-meta" data-i18n="zh">9 段 · 01:05.8</div>
+                  </div>
+                </div>
+                <div class="mock-proj harbor">
+                  <span class="mock-orient-pill l" data-i18n="en">Landscape</span>
+                  <span class="mock-orient-pill l" data-i18n="zh">横屏</span>
+                  <div>
+                    <div class="mock-proj-title" data-i18n="en">Sunset Vlog</div>
+                    <div class="mock-proj-title" data-i18n="zh">日落记录</div>
+                    <div class="mock-proj-meta" data-i18n="en">5 clips · 00:34.1</div>
+                    <div class="mock-proj-meta" data-i18n="zh">5 段 · 00:34.1</div>
+                  </div>
+                </div>
+                <div class="mock-proj add">+</div>
+              </div>
+              <div class="mock-home-ind"></div>
+            </div>
           </div>
           <p class="phone-caption" data-i18n="en">Multiple themed projects</p>
           <p class="phone-caption" data-i18n="zh">创建多个主题项目</p>
         </div>
+
+        <!-- Phone 2: Clean Live Camera Viewfinder -->
         <div>
-          <div class="phone-shot center">
-            <img src="assets/screen-camera.png" alt="StichCam live camera viewfinder with 1080p 60 FPS HUD, zoom pills, and shutter controls" />
+          <div class="phone-frame center">
+            <div class="phone-screen">
+              <div class="mock-cam-bg">
+                <div>
+                  <div class="mock-cam-top">
+                    <span class="mock-cam-status">
+                      <span class="mock-dot"></span>
+                      <span>00:18.420 &nbsp; 04 clips</span>
+                    </span>
+                    <span>17.3 MB</span>
+                  </div>
+                  <div class="mock-hud">
+                    <div><strong class="g">1080p</strong><span>1920×1080</span></div>
+                    <div><strong>60</strong><span>FPS</span></div>
+                    <div><strong>HEVC</strong><span>Codec</span></div>
+                    <div><strong class="g">ON</strong><span>Stab</span></div>
+                    <div><strong>7.5Mbps</strong><span>Bitrate</span></div>
+                  </div>
+                </div>
+                <div class="mock-horizon" aria-hidden="true"></div>
+                <div class="mock-cam-lower">
+                  <span class="mock-zoom-label">1×</span>
+                  <div class="mock-zoom-pills">
+                    <span>0.7×</span>
+                    <span class="active">1</span>
+                    <span>2.8×</span>
+                  </div>
+                  <div class="mock-icon-row">
+                    <span>?</span>
+                    <span>⚙</span>
+                    <span>▤</span>
+                    <span>◎</span>
+                    <span>AEL</span>
+                    <span>WBL</span>
+                    <span>⚡</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-cam-bar">
+                <div class="mock-shutter-row">
+                  <span class="mock-round-btn">▷</span>
+                  <span class="mock-round-btn">↻</span>
+                  <span class="mock-shutter"><span class="mock-shutter-inner"></span></span>
+                  <span class="mock-round-btn">↶</span>
+                  <span class="mock-round-btn">↓</span>
+                </div>
+                <div class="mock-home-ind" style="margin: 2px auto 0;"></div>
+              </div>
+            </div>
           </div>
           <p class="phone-caption" data-i18n="en">Stop-and-go Camera2 capture</p>
           <p class="phone-caption" data-i18n="zh">随走随停拍摄取景页</p>
         </div>
+
+        <!-- Phone 3: Complete Recording Settings -->
         <div>
-          <div class="phone-shot">
-            <img src="assets/screen-settings.png" alt="StichCam Recording Settings with stabilization, HEVC, and fixed bitrate slider" />
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="mock-appbar">
+                <span class="mock-back">‹</span>
+                <span data-i18n="en">Recording Settings</span>
+                <span data-i18n="zh">录制设置</span>
+              </div>
+              <div class="mock-settings-body">
+                <div class="mock-pro-card">
+                  <div class="mock-pro-badge">✓</div>
+                  <div>
+                    <strong data-i18n="en">StichCam Pro Unlocked</strong>
+                    <strong data-i18n="zh">StichCam Pro 已解锁</strong>
+                    <span data-i18n="en">Unlimited export length active</span>
+                    <span data-i18n="zh">已享无限时长导出 · 感谢支持</span>
+                  </div>
+                </div>
+                <div class="mock-set-group">
+                  <div class="mock-set-note" data-i18n="en">Saved per project. Specs lock after the first clip for fast lossless stitching.</div>
+                  <div class="mock-set-note" data-i18n="zh">随当前项目保存；有片段后锁定规格，确保极速无损拼接。</div>
+                  <div class="mock-set-row">
+                    <div>
+                      <strong data-i18n="en">Recording stabilization</strong>
+                      <strong data-i18n="zh">录制防抖</strong>
+                      <small data-i18n="en">Hardware EIS / OIS when supported</small>
+                      <small data-i18n="zh">设备支持时自动开启防抖</small>
+                    </div>
+                    <span class="mock-switch"></span>
+                  </div>
+                  <div class="mock-set-row">
+                    <div>
+                      <strong data-i18n="en">Efficient Video Storage</strong>
+                      <strong data-i18n="zh">高效视频存储</strong>
+                      <small data-i18n="en">HEVC saves space; H.264 for reach</small>
+                      <small data-i18n="zh">HEVC 更省空间，关闭切换 H.264</small>
+                    </div>
+                    <span class="mock-switch"></span>
+                  </div>
+                  <div>
+                    <div class="mock-slider-head">
+                      <span data-i18n="en">Video Bitrate</span>
+                      <span data-i18n="zh">视频码率</span>
+                      <span>7.5 Mbps</span>
+                    </div>
+                    <div class="mock-slider">
+                      <div class="mock-slider-fill"></div>
+                      <div class="mock-slider-knob"></div>
+                    </div>
+                    <div class="mock-slider-scale"><span>2.5 Mbps</span><span>20 Mbps</span></div>
+                  </div>
+                </div>
+                <div class="mock-set-group">
+                  <div class="mock-set-row">
+                    <div>
+                      <strong data-i18n="en">Vibrate on start &amp; stop</strong>
+                      <strong data-i18n="zh">起停录制震动反馈</strong>
+                    </div>
+                    <span class="mock-switch"></span>
+                  </div>
+                  <div class="mock-set-row">
+                    <div>
+                      <strong data-i18n="en">Duration color hint</strong>
+                      <strong data-i18n="zh">录制时长边框颜色提示</strong>
+                    </div>
+                    <span class="mock-switch"></span>
+                  </div>
+                  <div class="mock-set-row">
+                    <div>
+                      <strong data-i18n="en">Anti-banding</strong>
+                      <strong data-i18n="zh">防闪烁（抗频闪）</strong>
+                    </div>
+                    <span style="font-size: 0.56rem; color: #d9b26f; font-weight: 700;">Auto</span>
+                  </div>
+                </div>
+              </div>
+              <div class="mock-home-ind"></div>
+            </div>
           </div>
-          <p class="phone-caption" data-i18n="en">Fixed bitrate (2.5–20 Mbps) &amp; Pro controls</p>
+          <p class="phone-caption" data-i18n="en">Fixed bitrate (2.5–20 Mbps) &amp; controls</p>
           <p class="phone-caption" data-i18n="zh">固定码率（2.5–20 Mbps）与录制设置</p>
         </div>
       </div>
@@ -193,7 +748,7 @@
           <span data-i18n="zh">为真实记录而生，告别繁琐后期</span>
         </h2>
         <p>
-          <span data-i18n="en">Record bit by bit throughout your day. When you're ready, StitchCam combines every clip in the theme into one finished video in seconds.</span>
+          <span data-i18n="en">Record bit by bit throughout your day. When you're ready, StichCam combines every clip in the theme into one finished video in seconds.</span>
           <span data-i18n="zh">一天里想拍就拍、想停就停，最后按主题把所有片段瞬间合成一条完整视频。</span>
         </p>
       </div>
@@ -222,7 +777,7 @@
       </div>
     </section>
 
-    <!-- Feature Showcases (real screenshots) -->
+    <!-- Core Highlights -->
     <section id="features" class="section container">
       <div class="section-header">
         <span class="eyebrow"><span class="eyebrow-dot"></span><span data-i18n="en">Core Highlights</span><span data-i18n="zh">核心亮点</span></span>
@@ -230,80 +785,6 @@
           <span data-i18n="en">Clean camera. Multiple themes. Blazing-fast export.</span>
           <span data-i18n="zh">干净取景 · 多主题归档 · 固定码率极速导出</span>
         </h2>
-      </div>
-
-      <div class="showcase">
-        <div class="showcase-media" style="background: transparent; border: 0; box-shadow: none;">
-          <div class="showcase-phone">
-            <img src="assets/screen-camera.png" alt="StichCam Camera screen" />
-          </div>
-        </div>
-        <div class="showcase-copy">
-          <span class="eyebrow"><span data-i18n="en">Live Capture</span><span data-i18n="zh">拍摄体验</span></span>
-          <h3 data-i18n="en">Built for effortless stop-and-go filming</h3>
-          <h3 data-i18n="zh">开一会、关一会，流畅记录每一段</h3>
-          <p data-i18n="en">The live HUD shows your exact active specs at a glance: resolution, frame rate, codec, stabilization, and fixed bitrate. Switch lenses smoothly and record with confidence.</p>
-          <p data-i18n="zh">顶部状态栏实时显示实际协商的分辨率、帧率、编码、防抖与码率，多摄变焦平滑跟手，拿起手机就能立刻开拍。</p>
-          <ul class="check-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>1080p up to 60 FPS</strong> with smart device capability matching and hardware stabilization.</span>
-              <span data-i18n="zh"><strong>1080p 最高 60 FPS</strong>，自动匹配当前手机最稳定的硬件防抖与规格。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>Exposure lock (AEL), white balance lock (WBL)</strong>, torch sync, and anti-banding (50/60 Hz).</span>
-              <span data-i18n="zh"><strong>曝光锁定 (AEL)、白平衡锁定 (WBL)</strong>、闪光灯状态同步及抗频闪（50/60 Hz）。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>One-tap lens stops</strong> (ultrawide, wide, telephoto) plus smooth continuous zoom.</span>
-              <span data-i18n="zh"><strong>一键切换焦段</strong>（超广角 / 主摄 / 长焦）并支持连续顺滑变焦。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>Hold-to-confirm safety ring</strong> prevents accidental clears or exports.</span>
-              <span data-i18n="zh"><strong>长按转圈确认反馈</strong>，防止误触清空素材。</span>
-            </li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="showcase reverse">
-        <div class="showcase-media" style="background: transparent; border: 0; box-shadow: none;">
-          <div class="showcase-phone">
-            <img src="assets/screen-settings.png" alt="StichCam Recording Settings screen" />
-          </div>
-        </div>
-        <div class="showcase-copy">
-          <span class="eyebrow"><span data-i18n="en">Fixed Bitrate &amp; Speed</span><span data-i18n="zh">固定码率与极速导出</span></span>
-          <h3 data-i18n="en">Consistent specs = ultra-fast export without waiting</h3>
-          <h3 data-i18n="zh">固定码率统一规格，导出快到飞起</h3>
-          <p data-i18n="en">Each themed project locks its resolution, frame rate, codec, and fixed bitrate (2.5–20 Mbps) after the very first clip. That lets StichCam stitch unedited clips directly without slow re-encoding.</p>
-          <p data-i18n="zh">每个主题在拍下第一段后自动锁定分辨率、帧率、编码与固定码率（2.5–20 Mbps）。未裁剪片段无需重编码，直接无损高速拼接成片。</p>
-          <ul class="check-list">
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>Selectable fixed bitrate</strong> from 2.5 Mbps up to 20 Mbps per project.</span>
-              <span data-i18n="zh"><strong>固定码率自由调节</strong>：每主题可独立选择 2.5 Mbps 至 20 Mbps。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>HEVC or H.264</strong> — save storage space or maximize compatibility.</span>
-              <span data-i18n="zh"><strong>HEVC / H.264 双编码</strong>，省空间或高兼容性随心切换。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>Simple quick-edit timeline</strong>: trim, split, reorder, mark for batch export, and undo/redo anytime.</span>
-              <span data-i18n="zh"><strong>轻量快速剪辑</strong>：裁剪、分割、排序、标记批量导出、随时撤销/重做。</span>
-            </li>
-            <li>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg>
-              <span data-i18n="en"><strong>Haptic start/stop feedback</strong> and optional recording-duration color border hint.</span>
-              <span data-i18n="zh"><strong>起停录制震动反馈</strong>与可选录制时长边框颜色提示。</span>
-            </li>
-          </ul>
-        </div>
       </div>
 
       <div class="feature-grid">
@@ -320,37 +801,37 @@
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
           </div>
-          <h4 data-i18n="en">Quick Project &amp; Batch Export</h4>
-          <h4 data-i18n="zh">快速项目与标记批量导出</h4>
-          <p data-i18n="en">Long-press Export on Quick Project to save and clear in one step, or pull down clips in the timeline to export only selected takes.</p>
-          <p data-i18n="zh">快速项目长按导出即可保存到相册并一键清空；时间轴下拉标记片段即可按序批量导出。</p>
+          <h4 data-i18n="en">Fixed Bitrate (2.5–20 Mbps)</h4>
+          <h4 data-i18n="zh">固定码率极速无损导出</h4>
+          <p data-i18n="en">Specs lock after the first clip in each theme (resolution, FPS, HEVC/H.264, bitrate), enabling blazing-fast zero-re-encode concatenation.</p>
+          <p data-i18n="zh">拍下第一段后锁定分辨率、帧率、编码与固定码率（2.5–20 Mbps），未裁剪片段无需重编码即可极速拼接。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 11h2"/></svg>
           </div>
-          <h4 data-i18n="en">Simple Timeline &amp; Soft Delete</h4>
-          <h4 data-i18n="zh">轻量快剪与安全撤销</h4>
-          <p data-i18n="en">Trim, split, drag to reorder, restore, and undo/redo effortlessly — with smart export preflight checks before saving.</p>
-          <p data-i18n="zh">裁剪、分割、拖拽排序、恢复、撤销/重做一应俱全；导出前智能预检，避免废片或误删。</p>
+          <h4 data-i18n="en">Quick Timeline &amp; Batch Export</h4>
+          <h4 data-i18n="zh">轻量快剪与标记导出</h4>
+          <p data-i18n="en">Trim, split, drag to reorder, restore, undo/redo, or pull down clips to mark and export only selected takes in order.</p>
+          <p data-i18n="zh">裁剪、分割、拖拽排序、恢复、撤销/重做一应俱全；下拉标记片段即可按顺序批量导出。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3v18"/></svg>
           </div>
-          <h4 data-i18n="en">Composition Guides &amp; Snapshots</h4>
-          <h4 data-i18n="zh">构图辅助线与录中抓拍</h4>
-          <p data-i18n="en">Switch between 3×3 Grid and Golden Ratio guides, lock portrait or landscape per project, and snap still photos even while recording.</p>
-          <p data-i18n="zh">内置三分法与黄金比例参考线，支持单项目横竖屏锁定，录像过程中也能直接抓拍照片。</p>
+          <h4 data-i18n="en">Pro Camera2 Controls &amp; Guides</h4>
+          <h4 data-i18n="zh">专业 Camera2 控制与构图线</h4>
+          <p data-i18n="en">1080p up to 60 FPS, hardware EIS/OIS, logical multi-lens zoom, AEL/WBL, tap focus, anti-banding, 3×3/Golden Ratio grids, and video snapshots.</p>
+          <p data-i18n="zh">1080p 最高 60 FPS、硬件防抖、多摄平滑变焦、曝光/白平衡锁定、抗频闪、三分法/黄金比例及录中抓拍。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
           </div>
-          <h4 data-i18n="en">Outdoor Ergonomics &amp; Controls</h4>
-          <h4 data-i18n="zh">单手操控与户外增强</h4>
-          <p data-i18n="en">Custom volume-key shortcuts (portrait &amp; landscape separately), screen brightness gain, haptics, and a 2-second color duration hint.</p>
-          <p data-i18n="zh">横竖屏独立自定义音量键快门/拍照、屏幕亮度增益、震动反馈及 2 秒红转绿录制时长提示。</p>
+          <h4 data-i18n="en">One-Handed Ergonomics &amp; Safety</h4>
+          <h4 data-i18n="zh">单手操控与防误触设计</h4>
+          <p data-i18n="en">Volume-key shortcuts (portrait &amp; landscape separately), hold-to-confirm progress ring, screen brightness gain, haptics, and 2s color hint.</p>
+          <p data-i18n="zh">横竖屏独立自定义音量键快门/拍照、长按转圈防误触、屏幕亮度增益、震动反馈与 2 秒红转绿时长提示。</p>
         </div>
         <div class="feature-card">
           <div class="feature-icon">
@@ -523,6 +1004,6 @@
       </div>
     </div>
   </footer>
-  <script src="lang.js"></script>
+  <script src="lang.js?v=4"></script>
 </body>
 </html>

@@ -90,13 +90,14 @@ img {
 }
 
 .brand-logo {
-  width: 32px;
-  height: 32px;
-  border-radius: 9px;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
   object-fit: cover;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: linear-gradient(135deg, #ffffff, #d9ecff);
+  border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+  flex-shrink: 0;
 }
 
 .nav-links {
