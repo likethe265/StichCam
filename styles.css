@@ -53,19 +53,22 @@ body {
   min-height: 100vh;
 }
 
-/* Subtle diagonal logo-inspired color-block + halftone dot backdrop */
+/* Bold staggered graphic halftone dots (大波点) echoing the reference poster style */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  background-image: radial-gradient(rgba(218, 236, 255, 0.14) 1.15px, transparent 1.15px);
-  background-size: 16px 16px;
+  background-image:
+    radial-gradient(circle, rgba(69, 133, 247, 0.28) 4.2px, transparent 4.6px),
+    radial-gradient(circle, rgba(218, 236, 255, 0.20) 3.4px, transparent 3.8px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
   mask-image:
-    radial-gradient(ellipse 62% 48% at 14% 12%, rgba(0, 0, 0, 0.72), transparent 72%),
-    radial-gradient(ellipse 58% 46% at 88% 22%, rgba(0, 0, 0, 0.65), transparent 72%);
+    radial-gradient(ellipse 56% 58% at 8% 18%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 78%),
+    radial-gradient(ellipse 52% 54% at 92% 16%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
   -webkit-mask-image:
-    radial-gradient(ellipse 62% 48% at 14% 12%, rgba(0, 0, 0, 0.72), transparent 72%),
-    radial-gradient(ellipse 58% 46% at 88% 22%, rgba(0, 0, 0, 0.65), transparent 72%);
+    radial-gradient(ellipse 56% 58% at 8% 18%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 48%, transparent 78%),
+    radial-gradient(ellipse 52% 54% at 92% 16%, rgba(0, 0, 0, 0.90) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 76%);
   pointer-events: none;
   z-index: 0;
 }
@@ -287,29 +290,50 @@ img {
   position: relative;
 }
 
-/* Angled deep-navy & electric-blue geometric slash echoing the StichCam logo grip */
+/* Hero diagonal color-block slash with crisp large halftone dots */
 .hero::before {
   content: "";
   position: absolute;
   top: -18px;
   left: 50%;
-  width: min(1160px, 112vw);
-  height: 540px;
+  width: min(1240px, 118vw);
+  height: 600px;
   transform: translateX(-50%);
   background:
     linear-gradient(
       112deg,
       transparent 0%,
-      transparent 16%,
-      rgba(5, 42, 106, 0.34) 16.2%,
-      rgba(5, 42, 106, 0.24) 44%,
-      rgba(69, 133, 247, 0.16) 44.2%,
-      rgba(69, 133, 247, 0.08) 54%,
-      transparent 54.3%,
+      transparent 13%,
+      rgba(5, 42, 106, 0.46) 13.2%,
+      rgba(5, 42, 106, 0.34) 44%,
+      rgba(69, 133, 247, 0.24) 44.2%,
+      rgba(69, 133, 247, 0.12) 56%,
+      transparent 56.3%,
       transparent 100%
     );
-  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.55) 62%, transparent 100%);
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 64%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.6) 64%, transparent 100%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: min(1240px, 118vw);
+  height: 580px;
+  transform: translateX(-50%);
+  background-image:
+    radial-gradient(circle, rgba(218, 236, 255, 0.22) 5.5px, transparent 6px),
+    radial-gradient(circle, rgba(69, 133, 247, 0.30) 4.5px, transparent 5px);
+  background-size: 36px 36px;
+  background-position: 0 0, 18px 18px;
+  mask-image:
+    linear-gradient(112deg, transparent 13%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.5) 56%, transparent 62%);
+  -webkit-mask-image:
+    linear-gradient(112deg, transparent 13%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.35) 38%, rgba(0, 0, 0, 0.9) 46%, rgba(0, 0, 0, 0.5) 56%, transparent 62%);
   pointer-events: none;
   z-index: 0;
 }
@@ -635,16 +659,17 @@ img {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(rgba(218, 236, 255, 0.14) 1px, transparent 1px) 0 0 / 12px 12px,
+    radial-gradient(circle, rgba(218, 236, 255, 0.16) 3.8px, transparent 4.2px) 0 0 / 26px 26px,
+    radial-gradient(circle, rgba(69, 133, 247, 0.22) 3px, transparent 3.4px) 13px 13px / 26px 26px,
     linear-gradient(
       118deg,
-      rgba(69, 133, 247, 0.24) 0%,
-      rgba(5, 42, 106, 0.38) 46%,
+      rgba(69, 133, 247, 0.28) 0%,
+      rgba(5, 42, 106, 0.44) 46%,
       #0c121e 46.5%,
       #0b1019 100%
     );
-  border-color: rgba(69, 133, 247, 0.46);
-  box-shadow: 0 32px 76px rgba(5, 42, 106, 0.3);
+  border-color: rgba(69, 133, 247, 0.48);
+  box-shadow: 0 32px 76px rgba(5, 42, 106, 0.34);
 }
 
 .price-tier {
@@ -849,14 +874,17 @@ img {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(218, 236, 255, 0.16) 1.1px, transparent 1.1px);
-  background-size: 13px 13px;
+  background-image:
+    radial-gradient(circle, rgba(218, 236, 255, 0.22) 4.8px, transparent 5.2px),
+    radial-gradient(circle, rgba(69, 133, 247, 0.28) 3.8px, transparent 4.2px);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
   mask-image:
-    radial-gradient(circle at 12% 20%, rgba(0, 0, 0, 0.72), transparent 44%),
-    radial-gradient(circle at 88% 82%, rgba(0, 0, 0, 0.6), transparent 42%);
+    radial-gradient(circle at 12% 24%, rgba(0, 0, 0, 0.9), transparent 46%),
+    radial-gradient(circle at 88% 80%, rgba(0, 0, 0, 0.8), transparent 44%);
   -webkit-mask-image:
-    radial-gradient(circle at 12% 20%, rgba(0, 0, 0, 0.72), transparent 44%),
-    radial-gradient(circle at 88% 82%, rgba(0, 0, 0, 0.6), transparent 42%);
+    radial-gradient(circle at 12% 24%, rgba(0, 0, 0, 0.9), transparent 46%),
+    radial-gradient(circle at 88% 80%, rgba(0, 0, 0, 0.8), transparent 44%);
   pointer-events: none;
   z-index: 0;
 }
