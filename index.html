@@ -5,86 +5,113 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StichCam — Stop-and-Go Segmented Video Camera for Android</title>
   <meta name="description" content="StichCam is an offline-first Android camera app built for stop-and-go shooting. Create multiple themed projects, make quick trims, and export at high speed with fixed-bitrate lossless stitching." />
-  <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=6" />
-  <link rel="stylesheet" href="styles.css?v=6" />
+  <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=8" />
+  <link rel="stylesheet" href="styles.css?v=8" />
   <style>
-    /* Rich, perfectly aligned 3-screenshot showcase stage */
-    .showcase-stage {
+    /* Apple-inspired minimal showcase: 3 realistic OPPO-style phones floating directly on the dark canvas */
+    .showcase-wrap {
       position: relative;
-      max-width: 1080px;
-      margin: 48px auto 0;
-      padding: 36px 28px 30px;
-      border-radius: 32px;
+      max-width: 1020px;
+      margin: 56px auto 0;
+      padding: 8px 0 12px;
+    }
+    .showcase-wrap::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 42%;
+      width: min(920px, 95%);
+      height: 460px;
+      transform: translate(-50%, -50%);
       background:
-        radial-gradient(ellipse 55% 65% at 50% 42%, rgba(59, 130, 246, 0.16), transparent 70%),
-        radial-gradient(ellipse 40% 50% at 50% 78%, rgba(217, 178, 111, 0.08), transparent 70%),
-        linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.015));
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        radial-gradient(ellipse 46% 52% at 50% 48%, rgba(59, 130, 246, 0.14), transparent 72%),
+        radial-gradient(ellipse 30% 40% at 50% 72%, rgba(217, 178, 111, 0.06), transparent 70%);
+      filter: blur(28px);
+      pointer-events: none;
+      z-index: 0;
     }
     .hero-phones {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
-      align-items: stretch;
+      gap: 44px;
+      align-items: start;
     }
-    .shot-card {
+    .device-col {
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 18px 16px 20px;
-      border-radius: 24px;
-      background: rgba(12, 16, 22, 0.72);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
-      transition: transform 0.24s ease, border-color 0.24s ease, background 0.24s ease;
+      text-align: center;
     }
-    .shot-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(96, 165, 250, 0.38);
-      background: rgba(14, 19, 27, 0.88);
-    }
-    .shot-card.featured {
-      border-color: rgba(217, 178, 111, 0.34);
-      background: linear-gradient(180deg, rgba(217, 178, 111, 0.06), rgba(12, 16, 22, 0.86) 28%);
-      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(217, 178, 111, 0.08);
-    }
-    .shot-card.featured:hover {
-      border-color: rgba(217, 178, 111, 0.58);
-    }
-    .shot-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      margin-bottom: 14px;
-      padding: 4px 11px;
-      border-radius: 999px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      background: rgba(59, 130, 246, 0.12);
-      border: 1px solid rgba(59, 130, 246, 0.26);
-      white-space: nowrap;
-    }
-    .shot-card.featured .shot-kicker {
-      color: var(--gold);
-      background: rgba(217, 178, 111, 0.12);
-      border-color: rgba(217, 178, 111, 0.30);
-    }
-    .phone-frame {
+    /* Realistic flagship Android / OPPO hardware chassis */
+    .oppo-device {
+      position: relative;
       width: 100%;
-      max-width: 268px;
-      background: linear-gradient(160deg, #272d36, #0d1014 40%, #1c2129);
-      border: 1px solid rgba(255, 255, 255, 0.20);
-      border-radius: 30px;
-      padding: 7px;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.62);
+      max-width: 278px;
+      padding: 4px;
+      border-radius: 40px;
+      background: linear-gradient(145deg, #565d68 0%, #24282f 22%, #111317 50%, #2b3038 82%, #4a505a 100%);
+      box-shadow:
+        0 40px 80px -16px rgba(0, 0, 0, 0.85),
+        0 18px 36px -12px rgba(0, 0, 0, 0.65),
+        inset 0 1px 1px rgba(255, 255, 255, 0.34),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.08);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .shot-card.featured .phone-frame {
-      border-color: rgba(217, 178, 111, 0.42);
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.70);
+    .oppo-device:hover {
+      transform: translateY(-6px);
+      box-shadow:
+        0 50px 96px -18px rgba(0, 0, 0, 0.9),
+        0 24px 44px -12px rgba(0, 0, 0, 0.7),
+        inset 0 1px 1px rgba(255, 255, 255, 0.44),
+        inset 0 -1px 1px rgba(255, 255, 255, 0.12);
+    }
+    /* Subtle side hardware buttons (power + volume) */
+    .oppo-device::before {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 112px;
+      width: 3px;
+      height: 52px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #5a616c, #272b31 45%, #484f59);
+      box-shadow: 1px 0 3px rgba(0, 0, 0, 0.6);
+    }
+    .oppo-device::after {
+      content: "";
+      position: absolute;
+      right: -3px;
+      top: 178px;
+      width: 3px;
+      height: 30px;
+      border-radius: 0 2px 2px 0;
+      background: linear-gradient(180deg, #5a616c, #272b31 45%, #484f59);
+      box-shadow: 1px 0 3px rgba(0, 0, 0, 0.6);
+    }
+    /* Ultra-slim black glass display bezel */
+    .oppo-bezel {
+      position: relative;
+      padding: 5px;
+      border-radius: 36px;
+      background: #020304;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+    /* Subtle centered punch-hole selfie camera (flagship OPPO style) */
+    .oppo-punch {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 36%, #1f2b3d 0%, #07090d 55%, #000000 100%);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), inset 0 1px 1px rgba(255, 255, 255, 0.14);
+      z-index: 3;
+      pointer-events: none;
     }
     .phone-shot {
       width: 100%;
@@ -92,78 +119,45 @@
       object-fit: cover;
       object-position: top center;
       display: block;
-      border-radius: 23px;
+      border-radius: 31px;
       background: #000000;
     }
-    .shot-meta {
-      width: 100%;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.07);
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
+    /* Minimal reflection sheen along the top glass edge */
+    .oppo-bezel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 36px;
+      background: linear-gradient(125deg, rgba(255, 255, 255, 0.08) 0%, transparent 26%, transparent 100%);
+      pointer-events: none;
+      z-index: 2;
     }
-    .shot-title {
+    .device-copy {
+      margin-top: 26px;
+      max-width: 248px;
+    }
+    .device-title {
       margin: 0 0 6px;
-      font-size: 1rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
+      font-size: 1.02rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--text);
     }
-    .shot-desc {
-      margin: 0 0 12px;
-      font-size: 0.84rem;
+    .device-sub {
+      margin: 0;
+      font-size: 0.86rem;
       line-height: 1.5;
-      color: var(--text-muted);
-      min-height: 2.52em;
-    }
-    .shot-chips {
-      margin-top: auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 6px;
-    }
-    .shot-chip {
-      font-size: 0.7rem;
-      font-weight: 600;
-      color: #d6dde6;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.055);
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      white-space: nowrap;
-    }
-    .shot-card.featured .shot-chip {
-      background: rgba(217, 178, 111, 0.09);
-      border-color: rgba(217, 178, 111, 0.22);
-      color: #f3dfb8;
-    }
-    .stage-footnote {
-      margin: 22px 0 0;
-      text-align: center;
-      font-size: 0.78rem;
       color: var(--text-soft);
-      letter-spacing: 0.01em;
     }
     @media (max-width: 900px) {
-      .showcase-stage {
-        padding: 24px 16px 22px;
-        border-radius: 24px;
-      }
       .hero-phones {
         grid-template-columns: 1fr;
-        max-width: 340px;
+        max-width: 300px;
         margin: 0 auto;
-        gap: 20px;
+        gap: 48px;
       }
-      .shot-card.featured {
+      .device-col.center-col {
         order: -1;
-      }
-      .shot-desc {
-        min-height: 0;
       }
     }
   </style>
@@ -172,7 +166,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html">
-        <img class="brand-logo" src="assets/stichcam-logo.png?v=6" alt="StichCam logo" width="30" height="30" />
+        <img class="brand-logo" src="assets/stichcam-logo.png?v=8" alt="StichCam logo" width="30" height="30" />
         <span>StichCam</span>
       </a>
       <nav class="nav-links">
@@ -238,74 +232,57 @@
         </span>
       </div>
 
-      <!-- 3 Real Unmodified Screenshots in an Aligned Showcase Stage -->
-      <div class="showcase-stage">
+      <!-- 3 Real Unmodified Screenshots in Sleek OPPO-Style Hardware Frames -->
+      <div class="showcase-wrap">
         <div class="hero-phones">
-          <!-- Card 1: My Projects -->
-          <article class="shot-card">
-            <span class="shot-kicker" data-i18n="en">01 · Projects</span>
-            <span class="shot-kicker" data-i18n="zh">01 · 多主题管理</span>
-            <div class="phone-frame">
-              <img class="phone-shot" src="assets/screen-projects.jpg?v=6" alt="StichCam My Projects screen showing Portrait and Landscape themed projects" loading="eager" />
-            </div>
-            <div class="shot-meta">
-              <h3 class="shot-title" data-i18n="en">Multiple Themed Projects</h3>
-              <h3 class="shot-title" data-i18n="zh">横竖屏多主题项目</h3>
-              <p class="shot-desc" data-i18n="en">Keep trips, daily scenes, and Quick Projects cleanly separated by orientation and topic.</p>
-              <p class="shot-desc" data-i18n="zh">旅行、日常与快速项目按横竖屏和主题独立归档，支持按地点自动命名。</p>
-              <div class="shot-chips">
-                <span class="shot-chip" data-i18n="en">Portrait &amp; Landscape</span>
-                <span class="shot-chip" data-i18n="zh">横竖屏分离</span>
-                <span class="shot-chip" data-i18n="en">Quick Project</span>
-                <span class="shot-chip" data-i18n="zh">快速项目</span>
+          <!-- Phone 1: My Projects -->
+          <div class="device-col">
+            <div class="oppo-device">
+              <div class="oppo-bezel">
+                <span class="oppo-punch" aria-hidden="true"></span>
+                <img class="phone-shot" src="assets/screen-projects.jpg?v=8" alt="StichCam My Projects screen showing Portrait and Landscape themed projects" loading="eager" />
               </div>
             </div>
-          </article>
+            <div class="device-copy">
+              <h3 class="device-title" data-i18n="en">Themed Projects</h3>
+              <h3 class="device-title" data-i18n="zh">多主题项目</h3>
+              <p class="device-sub" data-i18n="en">Portrait &amp; Landscape, organized separately</p>
+              <p class="device-sub" data-i18n="zh">横竖屏独立归档，按地点自动命名</p>
+            </div>
+          </div>
 
-          <!-- Card 2: Stop-and-Go Camera (Featured center, exact same height & baseline) -->
-          <article class="shot-card featured">
-            <span class="shot-kicker" data-i18n="en">02 · Capture</span>
-            <span class="shot-kicker" data-i18n="zh">02 · 分段拍摄</span>
-            <div class="phone-frame">
-              <img class="phone-shot" src="assets/screen-camera.jpg?v=7" alt="StichCam Camera viewfinder with 1080p 60fps HEVC, stabilization ON, 7.5Mbps, zoom lenses, AEL and WBL" loading="eager" />
-            </div>
-            <div class="shot-meta">
-              <h3 class="shot-title" data-i18n="en">Stop-and-Go Camera2</h3>
-              <h3 class="shot-title" data-i18n="zh">走走停停专业取景</h3>
-              <p class="shot-desc" data-i18n="en">Shoot in short bursts anytime with locked specs for blazing-fast, zero-re-encode stitching.</p>
-              <p class="shot-desc" data-i18n="zh">想拍就拍、想停就停；锁定规格与固定码率，实现极速无损拼接导出。</p>
-              <div class="shot-chips">
-                <span class="shot-chip">1080p 60fps</span>
-                <span class="shot-chip">HEVC · 7.5 Mbps</span>
-                <span class="shot-chip" data-i18n="en">Stab ON</span>
-                <span class="shot-chip" data-i18n="zh">防抖开启</span>
+          <!-- Phone 2: Stop-and-Go Camera -->
+          <div class="device-col center-col">
+            <div class="oppo-device">
+              <div class="oppo-bezel">
+                <span class="oppo-punch" aria-hidden="true"></span>
+                <img class="phone-shot" src="assets/screen-camera.jpg?v=8" alt="StichCam Camera viewfinder with 1080p 60fps HEVC, stabilization ON, 7.5Mbps, zoom lenses, AEL and WBL" loading="eager" />
               </div>
             </div>
-          </article>
+            <div class="device-copy">
+              <h3 class="device-title" data-i18n="en">Stop-and-Go Camera</h3>
+              <h3 class="device-title" data-i18n="zh">走走停停拍摄</h3>
+              <p class="device-sub" data-i18n="en">1080p 60fps · HEVC · 7.5 Mbps fixed</p>
+              <p class="device-sub" data-i18n="zh">1080p 60fps · 防抖 · 固定码率极速拼接</p>
+            </div>
+          </div>
 
-          <!-- Card 3: Built-In Quick Editor -->
-          <article class="shot-card">
-            <span class="shot-kicker" data-i18n="en">03 · Quick Edit</span>
-            <span class="shot-kicker" data-i18n="zh">03 · 轻量剪辑</span>
-            <div class="phone-frame">
-              <img class="phone-shot" src="assets/screen-editor.jpg?v=6" alt="StichCam built-in clip editor with timeline, Undo, Redo, Sort, Trim, Split and Delete" loading="eager" />
-            </div>
-            <div class="shot-meta">
-              <h3 class="shot-title" data-i18n="en">Built-In Quick Editor</h3>
-              <h3 class="shot-title" data-i18n="zh">内置轻量编辑器</h3>
-              <p class="shot-desc" data-i18n="en">Preview and polish segments right on the clip strip — no heavy post-production suite needed.</p>
-              <p class="shot-desc" data-i18n="zh">在片段时间轴上直接完成常用微调，无需打开繁琐的剪辑软件。</p>
-              <div class="shot-chips">
-                <span class="shot-chip" data-i18n="en">Undo / Redo</span>
-                <span class="shot-chip" data-i18n="zh">撤销 / 重做</span>
-                <span class="shot-chip" data-i18n="en">Sort · Trim · Split</span>
-                <span class="shot-chip" data-i18n="zh">排序 · 裁剪 · 分割</span>
+          <!-- Phone 3: Built-In Quick Editor -->
+          <div class="device-col">
+            <div class="oppo-device">
+              <div class="oppo-bezel">
+                <span class="oppo-punch" aria-hidden="true"></span>
+                <img class="phone-shot" src="assets/screen-editor.jpg?v=8" alt="StichCam built-in clip editor with timeline, Undo, Redo, Sort, Trim, Split and Delete" loading="eager" />
               </div>
             </div>
-          </article>
+            <div class="device-copy">
+              <h3 class="device-title" data-i18n="en">Quick Editor</h3>
+              <h3 class="device-title" data-i18n="zh">内置轻量编辑</h3>
+              <p class="device-sub" data-i18n="en">Undo, Redo, Sort, Trim, Split, Delete</p>
+              <p class="device-sub" data-i18n="zh">撤销 · 重做 · 排序 · 裁剪 · 分割 · 删除</p>
+            </div>
+          </div>
         </div>
-        <p class="stage-footnote" data-i18n="en">Real, unmodified Android screenshots captured directly in StichCam · Zero watermarks · 100% offline processing</p>
-        <p class="stage-footnote" data-i18n="zh">以上均为 StichCam 安卓真机实拍原图截图 · 无水印 · 全程本地离线处理</p>
       </div>
     </section>
 
@@ -574,6 +551,6 @@
       </div>
     </div>
   </footer>
-  <script src="lang.js?v=6"></script>
+  <script src="lang.js?v=8"></script>
 </body>
 </html>
