@@ -2,11 +2,11 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>StichCam — Stop-and-Go Segmented Video Camera for Android</title>
   <meta name="description" content="StichCam is an offline-first Android camera app built for stop-and-go shooting. Create multiple themed projects, make quick trims, and export at high speed with fixed-bitrate lossless stitching." />
   <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=8" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
   <style>
     /* Apple-inspired minimal showcase: 3 realistic OPPO-style phones floating directly on the dark canvas */
     .showcase-wrap {
@@ -163,15 +163,112 @@
       line-height: 1.5;
       color: var(--text-soft);
     }
-    @media (max-width: 900px) {
-      .hero-phones {
-        grid-template-columns: 1fr;
-        max-width: 300px;
-        margin: 0 auto;
-        gap: 48px;
+    .carousel-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 20px;
+      position: relative;
+      z-index: 2;
+    }
+    .carousel-dots button {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: rgba(218, 236, 255, 0.28);
+      cursor: pointer;
+      transition: width 0.22s ease, background 0.22s ease;
+    }
+    .carousel-dots button.active {
+      width: 22px;
+      background: var(--accent-bright);
+    }
+    .carousel-hint {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.74rem;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 2;
+    }
+    @media (hover: none) {
+      .oppo-device:hover {
+        transform: none;
+        box-shadow:
+          0 40px 80px -16px rgba(0, 0, 0, 0.85),
+          0 18px 36px -12px rgba(0, 0, 0, 0.65),
+          inset 0 1px 1px rgba(255, 255, 255, 0.34),
+          inset 0 -1px 1px rgba(255, 255, 255, 0.08);
       }
-      .device-col.center-col {
-        order: -1;
+    }
+    @media (max-width: 900px) {
+      .showcase-wrap {
+        margin-top: 40px;
+      }
+      .hero-phones {
+        gap: 24px;
+      }
+      .oppo-device {
+        border-radius: 32px;
+      }
+      .oppo-bezel {
+        border-radius: 28px;
+      }
+      .phone-shot {
+        border-radius: 24px;
+      }
+    }
+    @media (max-width: 680px) {
+      .showcase-wrap {
+        width: calc(100% + 36px);
+        max-width: none;
+        margin: 28px -18px 0;
+        padding: 4px 0 8px;
+      }
+      .showcase-wrap::before {
+        height: 360px;
+      }
+      .hero-phones {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        gap: 18px;
+        padding: 12px max(18px, calc(50% - min(37vw, 134px))) 16px;
+        align-items: flex-start;
+      }
+      .hero-phones::-webkit-scrollbar {
+        display: none;
+      }
+      .device-col {
+        flex: 0 0 74vw;
+        max-width: 268px;
+        scroll-snap-align: center;
+      }
+      .oppo-device {
+        max-width: 260px;
+        border-radius: 36px;
+      }
+      .oppo-bezel {
+        border-radius: 32px;
+      }
+      .phone-shot {
+        border-radius: 28px;
+      }
+      .device-copy {
+        margin-top: 18px;
+        max-width: 230px;
+      }
+      .carousel-dots {
+        display: flex;
+      }
+      .carousel-hint {
+        display: block;
       }
     }
   </style>
@@ -190,9 +287,15 @@
         <a href="terms.html"><span data-i18n="en">Terms</span><span data-i18n="zh">用户协议</span></a>
         <a href="#support"><span data-i18n="en">Support</span><span data-i18n="zh">支持与联系</span></a>
       </nav>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en" class="active">EN</button>
-        <button type="button" data-set-lang="zh">中文</button>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" class="active">EN</button>
+          <button type="button" data-set-lang="zh">中文</button>
+        </div>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -311,6 +414,15 @@
             </div>
           </div>
         </div>
+        <div class="carousel-dots" role="tablist" aria-label="App screenshots">
+          <button type="button" aria-label="Themed Projects" aria-pressed="false"></button>
+          <button type="button" class="active" aria-label="Stop-and-Go Camera" aria-pressed="true"></button>
+          <button type="button" aria-label="Quick Editor" aria-pressed="false"></button>
+        </div>
+        <p class="carousel-hint">
+          <span data-i18n="en">Swipe to explore all 3 screens</span>
+          <span data-i18n="zh">左右滑动查看全部 3 个界面</span>
+        </p>
       </div>
     </section>
 
@@ -488,7 +600,7 @@
           <h3 data-i18n="zh">你的视频素材永远留在本地。</h3>
           <p data-i18n="en">Recording, quick editing, location tagging, and export all run locally on your phone. No user accounts, no cloud storage servers, and no ad trackers.</p>
           <p data-i18n="zh">录制、快剪、定位标记与导出全部在手机本地完成。无账号系统、无云端存储服务器、无广告追踪 SDK。</p>
-          <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+          <div class="privacy-banner-actions" style="display: flex; flex-wrap: wrap; gap: 12px;">
             <a class="btn btn-primary" href="privacy.html"><span data-i18n="en">Read Privacy Policy</span><span data-i18n="zh">阅读完整隐私政策</span></a>
             <a class="btn btn-secondary" href="licenses.html"><span data-i18n="en">Open-Source Licenses</span><span data-i18n="zh">开源许可</span></a>
           </div>
@@ -580,6 +692,6 @@
       </div>
     </div>
   </footer>
-  <script src="lang.js?v=8"></script>
+  <script src="lang.js?v=9"></script>
 </body>
 </html>

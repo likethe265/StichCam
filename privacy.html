@@ -2,11 +2,11 @@
 <html lang="en" data-lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Privacy Policy — StichCam</title>
   <meta name="description" content="StichCam Privacy Policy — Learn how StichCam handles camera, microphone, optional location, local files, and Google Play Billing." />
   <link rel="icon" type="image/png" href="assets/stichcam-logo.png?v=4" />
-  <link rel="stylesheet" href="styles.css?v=16" />
+  <link rel="stylesheet" href="styles.css?v=17" />
 </head>
 <body>
   <header class="site-header">
@@ -21,9 +21,15 @@
         <a class="active" href="privacy.html"><span data-i18n="en">Privacy</span><span data-i18n="zh">隐私政策</span></a>
         <a href="terms.html"><span data-i18n="en">Terms</span><span data-i18n="zh">用户协议</span></a>
       </nav>
-      <div class="lang-toggle" role="group" aria-label="Language">
-        <button type="button" data-set-lang="en" class="active">EN</button>
-        <button type="button" data-set-lang="zh">中文</button>
+      <div class="header-actions">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" data-set-lang="en" class="active">EN</button>
+          <button type="button" data-set-lang="zh">中文</button>
+        </div>
+        <button type="button" class="menu-toggle" data-menu-toggle aria-label="Menu" aria-expanded="false">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
       </div>
     </div>
   </header>
@@ -42,7 +48,7 @@
         <p>StichCam is designed as an offline-first, local video recording and stitching app. We do not require an account, do not operate user-content servers, do not include advertising SDKs, and never upload your videos, photos, audio, or location data to StichCam servers.</p>
 
         <h2>2. Information &amp; Permissions We Process</h2>
-        <table class="legal-table">
+        <div class="table-wrap"><table class="legal-table">
           <thead>
             <tr><th>Permission</th><th>Purpose</th><th>Required?</th><th>Leaves Device?</th></tr>
           </thead>
@@ -78,7 +84,7 @@
               <td>No</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p>StichCam also reads local device metadata (such as device orientation, sensor orientation, camera capabilities, supported codecs, frame rates, and resolutions) solely to negotiate a compatible recording profile for your phone.</p>
 
         <h2>3. Local Processing &amp; Storage</h2>
@@ -109,7 +115,7 @@
         <p>StichCam 是一款主打离线、本地处理的视频分段拍摄与拼接应用。我们不要求注册账号，不运营用于存储用户内容的服务端，不集成广告 SDK，也绝不会将你的视频、照片、音频或位置信息上传到 StichCam 服务器。</p>
 
         <h2>2. 我们处理的权限与信息</h2>
-        <table class="legal-table">
+        <div class="table-wrap"><table class="legal-table">
           <thead>
             <tr><th>权限</th><th>用途</th><th>是否必需</th><th>是否离开设备</th></tr>
           </thead>
@@ -145,7 +151,7 @@
               <td>否</td>
             </tr>
           </tbody>
-        </table>
+        </table></div>
         <p>此外，StichCam 仅在本地读取设备方向、传感器方向、相机能力、可用编码器、帧率与分辨率，用于为当前手机协商兼容的拍摄配置。</p>
 
         <h2>3. 本地处理与存储</h2>
@@ -184,6 +190,6 @@
       </div>
     </div>
   </footer>
-  <script src="lang.js?v=4"></script>
+  <script src="lang.js?v=9"></script>
 </body>
 </html>
