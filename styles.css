@@ -276,7 +276,8 @@ img {
 }
 
 .section {
-  padding: 112px 0;
+  padding-top: 112px;
+  padding-bottom: 112px;
 }
 
 .section-header {
@@ -1050,7 +1051,8 @@ html[data-lang="zh"] [data-i18n="en"] {
   }
 
   .section {
-    padding: 88px 0;
+    padding-top: 88px;
+    padding-bottom: 88px;
   }
 }
 
@@ -1066,19 +1068,22 @@ html[data-lang="zh"] [data-i18n="en"] {
 
   .menu-toggle {
     display: inline-flex;
+    min-width: 44px;
+    min-height: 44px;
   }
 
   .nav-links {
     display: none;
-    position: absolute;
-    top: 100%;
+    position: fixed;
+    top: 52px;
     left: 0;
     right: 0;
+    z-index: 99;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
     padding: 8px max(24px, env(safe-area-inset-right)) 16px max(24px, env(safe-area-inset-left));
-    background: rgba(6, 9, 15, 0.96);
+    background: rgba(6, 9, 15, 0.985);
     backdrop-filter: saturate(180%) blur(22px);
     -webkit-backdrop-filter: saturate(180%) blur(22px);
     border-bottom: 1px solid rgba(218, 236, 255, 0.14);
@@ -1107,8 +1112,8 @@ html[data-lang="zh"] [data-i18n="en"] {
   }
 
   .lang-toggle button {
-    padding: 5px 10px;
-    min-height: 30px;
+    padding: 8px 12px;
+    min-height: 44px;
   }
 
   .steps-grid,
@@ -1119,7 +1124,8 @@ html[data-lang="zh"] [data-i18n="en"] {
 
   /* ui-pro-max: generous 8px-scale vertical pauses between sections */
   .section {
-    padding: 72px 0;
+    padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .section-header {
@@ -1368,13 +1374,14 @@ html[data-lang="zh"] [data-i18n="en"] {
   }
 
   .faq-item {
-    padding: 20px 0;
+    padding: 12px 0;
   }
 
   .faq-item summary {
     font-size: 0.98rem;
     line-height: 1.4;
-    min-height: 36px;
+    min-height: 48px;
+    padding: 8px 0;
   }
 
   .faq-item p {
@@ -1432,7 +1439,13 @@ html[data-lang="zh"] [data-i18n="en"] {
   }
 
   .footer-links {
-    gap: 14px 20px;
+    gap: 4px 16px;
+  }
+
+  .footer-links a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
   }
 }
 
