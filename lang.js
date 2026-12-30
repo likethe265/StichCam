@@ -139,9 +139,135 @@
     }, { passive: true });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initShowcaseCarousel);
-  } else {
+  function initPromoFilm() {
+    var video = document.getElementById("promo-video");
+    var frame = document.getElementById("film-frame");
+    var overlayBtn = document.getElementById("film-overlay-btn");
+    var toggleBtn = document.getElementById("film-toggle-btn");
+    var muteBtn = document.getElementById("film-mute-btn");
+    var playIcon = document.getElementById("film-toggle-icon-play");
+    var pauseIcon = document.getElementById("film-toggle-icon-pause");
+    var labelEn = document.getElementById("film-toggle-label-en");
+    var labelZh = document.getElementById("film-toggle-label-zh");
+    var muteEn = document.getElementById("film-mute-label-en");
+    var muteZh = document.getElementById("film-mute-label-zh");
+    var chapters = Array.prototype.slice.call(document.querySelectorAll(".chapter-chip[data-seek]"));
+    if (!video || !frame) return;
+
+    function syncPlayState() {
+      var playing = !video.paused && !video.ended;
+      frame.classList.toggle("is-playing", playing);
+      if (playing) {
+        frame.classList.add("has-started");
+        video.setAttribute("controls", "controls");
+      } else if (video.ended) {
+        frame.classList.remove("has-started");
+        video.removeAttribute("controls");
+      } else if (video.currentTime < 0.05) {
+        video.removeAttribute("controls");
+      }
+      if (playIcon) playIcon.style.display = playing ? "none" : "block";
+      if (pauseIcon) pauseIcon.style.display = playing ? "block" : "none";
+      if (labelEn) labelEn.textContent = playing ? "Pause Film" : "Play Film";
+      if (labelZh) labelZh.textContent = playing ? "暂停播放" : "播放宣传片";
+    }
+
+    function syncMuteState() {
+      var muted = video.muted;
+      if (muteBtn) muteBtn.setAttribute("aria-pressed", muted ? "true" : "false");
+      if (muteEn) muteEn.textContent = muted ? "Muted" : "Sound On";
+      if (muteZh) muteZh.textContent = muted ? "已静音" : "声音已开";
+    }
+
+    function syncChapters() {
+      var t = video.currentTime || 0;
+      var activeIdx = 0;
+      chapters.forEach(function (chip, idx) {
+        var seek = parseFloat(chip.getAttribute("data-seek") || "0");
+        if (t + 0.15 >= seek) activeIdx = idx;
+      });
+      chapters.forEach(function (chip, idx) {
+        chip.classList.toggle("active", idx === activeIdx);
+      });
+    }
+
+    function safePlay() {
+      var p = video.play();
+      if (p && typeof p.catch === "function") {
+        p.catch(function () {});
+      }
+    }
+
+    if (overlayBtn) {
+      overlayBtn.addEventListener("click", function () {
+        safePlay();
+      });
+    }
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener("click", function () {
+        if (video.paused || video.ended) {
+          if (video.ended) video.currentTime = 0;
+          safePlay();
+        } else {
+          video.pause();
+        }
+      });
+    }
+
+    if (muteBtn) {
+      muteBtn.addEventListener("click", function () {
+        video.muted = !video.muted;
+        syncMuteState();
+      });
+    }
+
+    function seekAndPlay(seek) {
+      function doSeek() {
+        try {
+          video.currentTime = seek;
+        } catch (_) {}
+        syncChapters();
+        safePlay();
+      }
+      frame.classList.add("has-started");
+      if (video.readyState >= 1) {
+        doSeek();
+      } else {
+        video.addEventListener("loadedmetadata", function onMeta() {
+          video.removeEventListener("loadedmetadata", onMeta);
+          doSeek();
+        });
+        safePlay();
+      }
+    }
+
+    chapters.forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var seek = parseFloat(chip.getAttribute("data-seek") || "0");
+        seekAndPlay(seek);
+      });
+    });
+
+    video.addEventListener("play", syncPlayState);
+    video.addEventListener("pause", syncPlayState);
+    video.addEventListener("ended", syncPlayState);
+    video.addEventListener("volumechange", syncMuteState);
+    video.addEventListener("timeupdate", syncChapters);
+
+    syncPlayState();
+    syncMuteState();
+    syncChapters();
+  }
+
+  function initAll() {
     initShowcaseCarousel();
+    initPromoFilm();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAll);
+  } else {
+    initAll();
   }
 })();
