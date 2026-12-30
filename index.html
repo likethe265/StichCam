@@ -271,6 +271,275 @@
         display: block;
       }
     }
+
+    /* Product Film Showcase (#film) — Sleek cinema card matching dark glass aesthetic */
+    .film-section {
+      position: relative;
+      overflow-x: clip;
+      scroll-margin-top: 76px;
+    }
+    .film-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(290px, 348px);
+      grid-template-areas:
+        "header stage"
+        "controls stage";
+      column-gap: 64px;
+      row-gap: 28px;
+      align-items: center;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .film-header {
+      grid-area: header;
+      align-self: end;
+    }
+    .film-header h2 {
+      margin: 16px 0 14px;
+      font-size: clamp(1.9rem, 3.6vw, 2.6rem);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--text);
+    }
+    .film-header p {
+      margin: 0;
+      max-width: 480px;
+      font-size: 1.02rem;
+      line-height: 1.62;
+      color: var(--text-muted);
+    }
+    .film-controls {
+      grid-area: controls;
+      align-self: start;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .film-chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      max-width: 500px;
+    }
+    .chapter-chip {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.025) 100%);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease, transform 0.16s ease;
+    }
+    .chapter-chip:hover {
+      border-color: rgba(255, 255, 255, 0.26);
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.04) 100%);
+    }
+    .chapter-chip.active {
+      border-color: rgba(229, 184, 105, 0.62);
+      background: linear-gradient(180deg, rgba(229, 184, 105, 0.2) 0%, rgba(229, 184, 105, 0.08) 100%);
+      color: #f7dfb0;
+      box-shadow: 0 0 22px -6px rgba(229, 184, 105, 0.42);
+    }
+    .chapter-time {
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: rgba(245, 247, 251, 0.56);
+    }
+    .chapter-chip.active .chapter-time {
+      color: #f5d28c;
+    }
+    .film-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    .film-actions .btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+    .film-meta {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      letter-spacing: 0.02em;
+    }
+    .film-stage {
+      grid-area: stage;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .film-glow {
+      position: absolute;
+      inset: -14% -22%;
+      background:
+        radial-gradient(ellipse 52% 48% at 32% 38%, rgba(69, 133, 247, 0.22), transparent 72%),
+        radial-gradient(ellipse 46% 42% at 68% 64%, rgba(229, 184, 105, 0.16), transparent 74%);
+      filter: blur(42px);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .film-frame {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 9 / 16;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #05070b;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow:
+        0 40px 88px -20px rgba(0, 0, 0, 0.88),
+        0 18px 40px -14px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+    }
+    .film-frame video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      background: #05070b;
+    }
+    .film-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+      z-index: 1;
+      transition: opacity 0.28s ease;
+    }
+    .film-frame.has-started .film-poster {
+      opacity: 0;
+    }
+    .film-play-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 0;
+      border: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.24) 0%, rgba(0, 0, 0, 0.08) 55%, rgba(0, 0, 0, 0.3) 100%);
+      color: #fff;
+      cursor: pointer;
+      transition: opacity 0.28s ease, background 0.28s ease;
+      z-index: 2;
+    }
+    .film-play-overlay:hover {
+      background: radial-gradient(circle at 50% 50%, rgba(0, 0, 0, 0.34) 0%, rgba(0, 0, 0, 0.12) 55%, rgba(0, 0, 0, 0.34) 100%);
+    }
+    .film-play-circle {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.26) 0%, rgba(255, 255, 255, 0.08) 100%);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.36);
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), background 0.22s ease;
+    }
+    .film-play-overlay:hover .film-play-circle {
+      transform: scale(1.07);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 100%);
+    }
+    .film-play-circle svg {
+      width: 26px;
+      height: 26px;
+      margin-left: 3px;
+      fill: #ffffff;
+    }
+    .film-play-caption {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(12, 14, 18, 0.68);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: rgba(255, 255, 255, 0.94);
+    }
+    .film-frame.is-playing .film-play-overlay {
+      opacity: 0;
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .film-frame:not(.is-playing):hover {
+        transform: translateY(-4px);
+        border-color: rgba(255, 255, 255, 0.24);
+      }
+    }
+    @media (max-width: 860px) {
+      .film-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "header"
+          "stage"
+          "controls";
+        row-gap: 22px;
+        text-align: center;
+      }
+      .film-header p {
+        margin: 0 auto;
+        font-size: 0.96rem;
+      }
+      .film-glow {
+        inset: -8% -8%;
+      }
+      .film-frame {
+        max-width: min(76vw, 286px);
+        border-radius: 24px;
+      }
+      .film-chapters {
+        justify-content: center;
+        margin: 0 auto;
+        gap: 8px;
+      }
+      .chapter-chip {
+        padding: 7px 12px;
+        font-size: 0.8rem;
+      }
+      .film-actions {
+        justify-content: center;
+      }
+    }
+    @media (max-width: 420px) {
+      .film-frame {
+        max-width: min(86vw, 296px);
+      }
+      .film-play-circle {
+        width: 66px;
+        height: 66px;
+      }
+      .film-actions .btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
   </style>
 </head>
 <body>
@@ -281,6 +550,7 @@
         <span>StichCam</span>
       </a>
       <nav class="nav-links">
+        <a href="#film"><span data-i18n="en">Film</span><span data-i18n="zh">宣传片</span></a>
         <a href="#features"><span data-i18n="en">Features</span><span data-i18n="zh">核心功能</span></a>
         <a href="#pricing"><span data-i18n="en">Pricing</span><span data-i18n="zh">定价方案</span></a>
         <a href="privacy.html"><span data-i18n="en">Privacy</span><span data-i18n="zh">隐私政策</span></a>
@@ -334,9 +604,9 @@
           <span data-i18n="en">Explore Features</span>
           <span data-i18n="zh">了解特色</span>
         </a>
-        <a class="btn btn-secondary" href="privacy.html">
-          <span data-i18n="en">Privacy Policy</span>
-          <span data-i18n="zh">隐私政策</span>
+        <a class="btn btn-secondary" href="#film">
+          <span data-i18n="en">Watch Film (33s)</span>
+          <span data-i18n="zh">观看宣传片 (33s)</span>
         </a>
       </div>
       <div class="trust-row">
@@ -393,7 +663,7 @@
             <div class="device-copy">
               <h3 class="device-title" data-i18n="en">Stop-and-Go Camera</h3>
               <h3 class="device-title" data-i18n="zh">走走停停拍摄</h3>
-              <p class="device-sub" data-i18n="en">1080p 60fps · HEVC · 7.5 Mbps fixed</p>
+              <p class="device-sub" data-i18n="en">1080p 60fps · HEVC · 10.0 Mbps fixed</p>
               <p class="device-sub" data-i18n="zh">1080p 60fps · 防抖 · 固定码率极速拼接</p>
             </div>
           </div>
@@ -423,6 +693,97 @@
           <span data-i18n="en">Swipe to explore all 3 screens</span>
           <span data-i18n="zh">左右滑动查看全部 3 个界面</span>
         </p>
+      </div>
+    </section>
+
+    <!-- Product Film Showcase -->
+    <section id="film" class="section container film-section">
+      <div class="film-layout">
+        <div class="film-header">
+          <span class="eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span data-i18n="en">Product Film</span>
+            <span data-i18n="zh">产品宣传片</span>
+          </span>
+          <h2>
+            <span data-i18n="en">See StichCam in <span class="accent">33 seconds</span>.</span>
+            <span data-i18n="zh">33 秒看懂<span class="accent">随拍随停</span>。</span>
+          </h2>
+          <p>
+            <span data-i18n="en">Shot and screen-recorded on a real device — from stop-and-go capture and stepless zoom to split &amp; drag-sort editing, one-tap lossless stitch, and multi-project switching.</span>
+            <span data-i18n="zh">全部采用真实素材与真机录屏剪辑：从走走停停、断断续续拍摄、无极变焦，到分割排序、一键无损拼接与多项目切换。</span>
+          </p>
+        </div>
+
+        <div class="film-stage">
+          <div class="film-glow" aria-hidden="true"></div>
+          <div class="film-frame" id="film-frame">
+            <video
+              id="promo-video"
+              playsinline
+              webkit-playsinline
+              preload="metadata"
+              poster="assets/promo-poster.jpg?v=1"
+              aria-label="StichCam 33-second product promo video"
+            >
+              <source src="assets/stichcam-promo.mp4?v=1" type="video/mp4" />
+            </video>
+            <img class="film-poster" src="assets/promo-poster.jpg?v=1" alt="" aria-hidden="true" />
+            <button type="button" class="film-play-overlay" id="film-overlay-btn" aria-label="Play promo video">
+              <span class="film-play-circle" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l10.8-6.8a1 1 0 0 0 0-1.7l-10.8-6.8A1 1 0 0 0 8 5.2z"/></svg>
+              </span>
+              <span class="film-play-caption">
+                <span data-i18n="en">Watch with sound · 0:33</span>
+                <span data-i18n="zh">点击播放 · 0:33</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="film-controls">
+          <div class="film-chapters" role="group" aria-label="Video chapters">
+            <button type="button" class="chapter-chip active" data-seek="1.9">
+              <span class="chapter-time">0:02</span>
+              <span data-i18n="en">Walk &amp; Shoot</span>
+              <span data-i18n="zh">片段拍摄</span>
+            </button>
+            <button type="button" class="chapter-chip" data-seek="4.75">
+              <span class="chapter-time">0:05</span>
+              <span data-i18n="en">Pause &amp; Resume</span>
+              <span data-i18n="zh">间断续拍</span>
+            </button>
+            <button type="button" class="chapter-chip" data-seek="9.8">
+              <span class="chapter-time">0:10</span>
+              <span data-i18n="en">Stepless Zoom</span>
+              <span data-i18n="zh">无极变焦</span>
+            </button>
+            <button type="button" class="chapter-chip" data-seek="13.4">
+              <span class="chapter-time">0:13</span>
+              <span data-i18n="en">Split &amp; Sort</span>
+              <span data-i18n="zh">剪辑排序</span>
+            </button>
+            <button type="button" class="chapter-chip" data-seek="28.0">
+              <span class="chapter-time">0:28</span>
+              <span data-i18n="en">Multi-Project</span>
+              <span data-i18n="zh">多项目切换</span>
+            </button>
+          </div>
+
+          <div class="film-actions">
+            <button type="button" class="btn btn-primary" id="film-toggle-btn">
+              <svg id="film-toggle-icon-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l10.8-6.8a1 1 0 0 0 0-1.7l-10.8-6.8A1 1 0 0 0 8 5.2z"/></svg>
+              <svg id="film-toggle-icon-pause" viewBox="0 0 24 24" fill="currentColor" style="display:none"><rect x="6" y="4.5" width="4.5" height="15" rx="1.2"/><rect x="13.5" y="4.5" width="4.5" height="15" rx="1.2"/></svg>
+              <span id="film-toggle-label-en" data-i18n="en">Play Film</span>
+              <span id="film-toggle-label-zh" data-i18n="zh">播放宣传片</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="film-mute-btn" aria-pressed="false">
+              <span id="film-mute-label-en" data-i18n="en">Sound On</span>
+              <span id="film-mute-label-zh" data-i18n="zh">声音已开</span>
+            </button>
+            <span class="film-meta">9:16 · 33s · 5.9 MB</span>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -692,6 +1053,6 @@
       </div>
     </div>
   </footer>
-  <script src="lang.js?v=9"></script>
+  <script src="lang.js?v=11"></script>
 </body>
 </html>
