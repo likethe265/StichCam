@@ -46,7 +46,10 @@ body {
   position: relative;
   overflow-x: clip;
   -webkit-tap-highlight-color: transparent;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 70% 34% at 50% -4%, rgba(69, 133, 247, 0.2), transparent 62%),
+    radial-gradient(ellipse 56% 30% at 50% 6%, rgba(5, 42, 106, 0.42), transparent 68%),
+    var(--bg);
   color: var(--text);
   min-height: 100vh;
 }
@@ -320,25 +323,52 @@ img {
   to { opacity: 1; }
 }
 
-/* Large-dot cobalt halftone matrix echoing the app's HalftoneDotBackground aesthetic */
+/* Soft diagonal logo-angle cobalt beam keeping the center solid and luminous */
 .hero::before {
   content: "";
   position: absolute;
-  top: -32px;
+  top: -24px;
   left: 50%;
-  width: min(1480px, 100%);
+  width: min(1320px, 100%);
   height: 760px;
   transform: translateX(-50%);
+  background:
+    linear-gradient(
+      114deg,
+      transparent 16%,
+      rgba(5, 42, 106, 0.36) 24%,
+      rgba(69, 133, 247, 0.18) 48%,
+      rgba(5, 42, 106, 0.26) 64%,
+      transparent 76%
+    );
+  mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 64% 68% at 50% 42%, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.45) 56%, transparent 82%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Subtle halftone dot accent confined strictly to the outer halo around the solid radial glow */
+.hero::after {
+  content: "";
+  position: absolute;
+  top: -36px;
+  left: 50%;
+  width: min(1440px, 100%);
+  height: 700px;
+  transform: translateX(-50%);
   background-image:
-    radial-gradient(circle, rgba(96, 158, 255, 0.34) 0, rgba(96, 158, 255, 0.34) 6.5px, transparent 7px),
-    radial-gradient(circle, rgba(35, 104, 214, 0.30) 0, rgba(35, 104, 214, 0.30) 8.5px, transparent 9px);
-  background-size: 32px 32px;
-  background-position: 0 0, 16px 16px;
+    radial-gradient(circle, rgba(96, 158, 255, 0.26) 0, rgba(96, 158, 255, 0.26) 2px, transparent 2.6px),
+    radial-gradient(circle, rgba(69, 133, 247, 0.18) 0, rgba(69, 133, 247, 0.18) 2px, transparent 2.6px);
+  background-size: 26px 26px;
+  background-position: 0 0, 13px 13px;
   mask-image:
-    radial-gradient(ellipse 58% 68% at 50% 24%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 78%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 1) 0%, rgba(0, 0, 0, 0.65) 48%, transparent 86%);
+    radial-gradient(ellipse 62% 72% at 50% 34%, transparent 0%, transparent 36%, rgba(0, 0, 0, 0.65) 56%, rgba(0, 0, 0, 0.85) 68%, transparent 88%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 52%, transparent 84%);
   mask-composite: intersect;
-  -webkit-mask-image: radial-gradient(ellipse 58% 68% at 50% 24%, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.48) 46%, transparent 78%);
+  -webkit-mask-image:
+    radial-gradient(ellipse 62% 72% at 50% 34%, transparent 0%, transparent 36%, rgba(0, 0, 0, 0.65) 56%, rgba(0, 0, 0, 0.85) 68%, transparent 88%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.55) 52%, transparent 84%);
+  -webkit-mask-composite: source-in;
   pointer-events: none;
   z-index: 0;
   animation: halftoneFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
